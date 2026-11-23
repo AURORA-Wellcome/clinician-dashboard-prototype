@@ -539,7 +539,8 @@ a{color:var(--accent);text-decoration:none;cursor:pointer}a:hover{text-decoratio
 
 /* Model Facts */
 .modal-bg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(31,42,51,.45)}
-.modal{width:min(560px,100%);padding:24px;background:var(--surface);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+/* A dialog taller than the window scrolls inside it, so its buttons stay reachable */
+.modal{box-sizing:border-box;width:min(560px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;padding:24px;background:var(--surface);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .modal h3{margin:0;font-size:var(--fs-lg);line-height:var(--lh-lg)}
 /* Its own class: the header's .facts lays its children out in one unbroken row */
 .mf{margin:8px 0 0}
@@ -559,6 +560,9 @@ a{color:var(--accent);text-decoration:none;cursor:pointer}a:hover{text-decoratio
 /* Record what you did about a safety flag (draft) */
 .rec-acts{margin:12px 0 0;padding:0;border:0}
 .rec-legend{margin-bottom:4px;padding:0;font-weight:600}
+.rec-acts .set-opt{padding:3px 0}
+/* Other's text box, lined up with the boxes' labels (a 13 px box and .set-opt's 8 px gap), as wide as the date's */
+.rec-acts .rec-other{display:block;width:min(18rem,calc(100% - 21px));margin:2px 0 4px 21px}
 .rec-note{margin:12px 0}
 .ci-rec{margin-top:12px}
 .ci-safety .ci-rec p{margin:0 0 4px}
@@ -1391,23 +1395,27 @@ textarea.set-input{resize:vertical}
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rec-title" onClick="{{ stop }}">
           <h3 id="rec-title">What you did about this flag</h3>
           <p class="pi-sub">{{ rec.flagText }}</p>
-          <fieldset class="rec-acts"><legend class="rec-legend">What you did</legend>
-            <sc-for list="{{ rec.opts }}" as="o"><label class="set-opt"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}"><span>{{ o.label }}</span></label></sc-for>
+          <fieldset class="rec-acts"><legend class="rec-legend">Contact</legend>
+            <sc-for list="{{ rec.contact }}" as="o"><label class="set-opt"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}"><span>{{ o.label }}<span class="muted rec-hint">{{ o.hint }}</span></span></label></sc-for>
           </fieldset>
           <label class="set-field"><span>When you first reached the patient <span class="muted">(if you did)</span></span><input type="datetime-local" class="ho-input" value="{{ rec.when }}" onChange="{{ rec.setWhen }}"></label>
+          <fieldset class="rec-acts"><legend class="rec-legend">What you did</legend>
+            <sc-for list="{{ rec.did }}" as="o"><label class="set-opt"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}"><span>{{ o.label }}<span class="muted rec-hint">{{ o.hint }}</span></span></label></sc-for>
+            <sc-if value="{{ rec.otherOn }}"><input type="text" class="ho-input rec-other" aria-label="What else you did" placeholder="What else you did" maxlength="200" value="{{ rec.other }}" onChange="{{ rec.setOther }}"></sc-if>
+          </fieldset>
           <p class="muted rec-note">This tells the study team what was done. It doesn’t replace the protocol’s steps, or your notes in the patient’s record.</p>
-          <p class="scaffold-note">Draft: the actions are placeholders until the study’s safety pathway is set (November 2).</p>
+          <p class="scaffold-note">Draft: the list will be checked against the final safety protocol.</p>
           <div class="actions"><button type="button" class="btn" onClick="{{ rec.close }}">Cancel</button><button type="button" class="btn" disabled="{{ rec.cantSave }}" onClick="{{ rec.save }}">Save</button></div>
         </div>
       </div>
     </sc-if>
     <sc-if value="{{ factsOpen }}">
     <div class="modal-bg" onClick="{{ closeFacts }}">
-      <div class="modal" onClick="{{ stop }}">
-        <h3>Model Facts: AI-COA (Deliberate AI)</h3>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mf-title" onClick="{{ stop }}">
+        <h3 id="mf-title">Model Facts: AI-COA (Deliberate AI)</h3>
         <dl class="mf">
           <dt>Intended use</dt><dd>Severity context to supplement the PHQ-9 and clinical judgment, never to replace either.</dd>
-          <dt>Output</dt><dd>A severity score on the PHQ-9 scale (0–27), with an uncertainty interval. It comes from check-in interviews and phone sensors.</dd>
+          <dt>Output</dt><dd>A severity score on the PHQ-9 scale (0–27), with an uncertainty interval. It is calculated from the patient’s check-ins only; phone sensing data shows separately, under Sleep, activity and contact.</dd>
           <dt>Changes</dt><dd>A change is colored when it is 6 or more points from the patient’s own baseline (their typical level in their first weeks in AURORA).</dd>
           <dt>Regulatory status</dt><dd>FDA ISTAND letter of intent only. Not FDA-qualified.</dd>
           <dt>Performance</dt><dd>ICC 0.82–0.92, reported by the company. Not independently verified; validation is ongoing.</dd>
@@ -2900,27 +2908,43 @@ class Component extends DCLogic {
     // Record what you did about a safety flag (draft; bead aurora-khx): the dashboard arm's own record, for the study team
     // (decided October 27: the dashboard arm may have a fuller safety response). The flag keeps its status: whether a
     // record should change how it shows waits on the safety pathway, since "handled" could falsely reassure a backup
-    // recipient. The actions are placeholders until the pathway is set (November 2).
-    const REC_ACTS = ['Called or messaged the patient', 'Saw the patient', 'Went over their safety plan', 'Referred them for urgent assessment', 'Couldn’t reach them yet', 'No further action needed: already addressed'];
+    // recipient. The list (from a review note, November 23) starts with asking about suicide risk, which the safety
+    // protocol draft of November 2 (section 2) asks of the treating clinician when a flag is present; it is to be
+    // checked against the final protocol. Each entry is [label, muted hint]. Other's text, like notes, stays out of
+    // the usage log (logging spec).
+    const REC_CONTACT = [['Called or messaged the patient'], ['Saw the patient'], ['Couldn’t reach them yet']];
+    const REC_DID = [['Asked about suicide risk'], ['Made or reviewed a safety plan'], ['Talked about means safety', '(limiting access to lethal means)'],
+      ['Moved up their next appointment or scheduled extra contact'], ['Changed the treatment plan'],
+      ['Involved family or another support person', '(with the patient’s agreement)'], ['Consulted a supervisor or colleague'],
+      ['Arranged urgent or emergency care'], ['No further action needed: already addressed'], ['Other']];
+    const REC_ACTS = [...REC_CONTACT, ...REC_DID].map(([a]) => a);
     const recSaved = (s.safetyRec || {})[P.id];
-    const recDraft = s.recDraft || { acts: [], when: '' };
+    const recBlank = { acts: [], when: '', other: '' };
+    const recDraft = s.recDraft || recBlank;
+    // The saved record as the tile shows it: "Recorded: Saw the patient; asked about suicide risk; other: ..."
+    const recActText = (other) => (a, i) => { const t = a === 'Other' && other ? `Other: ${other}` : a; return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
+    // The hint carries its own leading space: the runtime wraps each value in a span of its own
+    const recOpt = ([a, hint]) => ({ label: a, hint: hint ? ` ${hint}` : '', on: recDraft.acts.includes(a),
+      toggle: () => this.setState((st) => { const d = st.recDraft || recBlank; return { recDraft: { ...d, acts: d.acts.includes(a) ? d.acts.filter((x) => x !== a) : [...d.acts, a] } }; }) });
     const whenText = (v) => { const [d, t] = v.split('T'); const dt = new Date(`${d}T00:00`); return `${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${tm(t || '')}`; };
     const rec = {
       on: !!P.safety, has: !!recSaved, isOpen: !!s.recOpen && !!P.safety,
       // Also after the protocol steps, on the check-in that raised the flag
       onCheckin: !!P.safety && s.view === 'checkin' && P.safety.ci === s.cday,
       label: recSaved ? 'Change what you recorded' : 'Record what you did',
-      summary: recSaved ? `Recorded: ${recSaved.acts.map((a, i) => (i ? a.charAt(0).toLowerCase() + a.slice(1) : a)).join('; ')}${recSaved.when ? `; contact ${whenText(recSaved.when)}` : ''}` : '',
+      summary: recSaved ? `Recorded: ${recSaved.acts.map(recActText(recSaved.other || '')).join('; ')}${recSaved.when ? `; contact ${whenText(recSaved.when)}` : ''}` : '',
       flagText: P.safety ? `${P.safety.head} (${tm(P.safety.when).replace(/^Today/, 'today')})` : '',
-      open: () => this.setState({ recOpen: true, recDraft: recSaved ? { acts: [...recSaved.acts], when: recSaved.when || '' } : { acts: [], when: '' } }),
+      open: () => this.setState({ recOpen: true, recDraft: recSaved ? { acts: [...recSaved.acts], when: recSaved.when || '', other: recSaved.other || '' } : { ...recBlank } }),
       close: () => this.setState({ recOpen: false }),
-      opts: REC_ACTS.map((a) => ({ label: a, on: recDraft.acts.includes(a),
-        toggle: () => this.setState((st) => { const d = st.recDraft || { acts: [], when: '' }; return { recDraft: { ...d, acts: d.acts.includes(a) ? d.acts.filter((x) => x !== a) : [...d.acts, a] } }; }) })),
-      when: recDraft.when, setWhen: (e) => { const v = e.target.value; this.setState((st) => ({ recDraft: { ...(st.recDraft || { acts: [] }), when: v } })); },
+      contact: REC_CONTACT.map(recOpt), did: REC_DID.map(recOpt),
+      otherOn: recDraft.acts.includes('Other'), other: recDraft.other || '',
+      setOther: (e) => { const v = e.target.value; this.setState((st) => ({ recDraft: { ...(st.recDraft || recBlank), other: v } })); },
+      when: recDraft.when, setWhen: (e) => { const v = e.target.value; this.setState((st) => ({ recDraft: { ...(st.recDraft || recBlank), when: v } })); },
       cantSave: recDraft.acts.length === 0,
       save: () => this.setState((st) => {
-        const d = st.recDraft || { acts: [], when: '' };
-        return d.acts.length ? { safetyRec: { ...(st.safetyRec || {}), [P.id]: { acts: REC_ACTS.filter((a) => d.acts.includes(a)), when: d.when } }, recOpen: false } : null;
+        const d = st.recDraft || recBlank;
+        const acts = REC_ACTS.filter((a) => d.acts.includes(a));
+        return acts.length ? { safetyRec: { ...(st.safetyRec || {}), [P.id]: { acts, when: d.when, other: acts.includes('Other') ? (d.other || '').trim() : '' } }, recOpen: false } : null;
       })
     };
     const dayName = (d) => (d === todayShort ? 'Today' : d);
@@ -3101,6 +3125,6 @@ class Component extends DCLogic {
 }
 </script>
 <!-- Review notes: scaffolding for the review, not part of the design -->
-<script src="./notes.js?v=688b17e6f7" data-version="v3"></script>
+<script src="./notes.js?v=cffcf297df" data-version="v3"></script>
 </body>
 </html>

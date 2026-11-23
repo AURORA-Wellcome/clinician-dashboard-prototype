@@ -176,7 +176,11 @@
   /* ---------- Parts of the page a note can be pinned to ---------- */
   // Innermost first. id() tells repeated parts apart (rows, tiles, goals).
   const SECTIONS = [
-    { k: 'facts', sel: '.modal', label: () => 'Model Facts' },
+    // Dialogs, each its own part: until November 23 every dialog was "Model Facts" (review note). v3 labels its
+    // dialogs by their headings; v2's only dialog, Model Facts, has no label.
+    { k: 'rec', sel: '.modal[aria-labelledby="rec-title"]', label: () => 'Record what you did' },
+    { k: 'phq-items', sel: '.modal[aria-labelledby="pi-title"]', label: () => 'PHQ-9 answers by question' },
+    { k: 'facts', sel: '.modal[aria-labelledby="mf-title"], .modal:not([aria-labelledby])', label: () => 'Model Facts' },
     // v3 site PI page and site settings (before the caseload's list parts, which share the .list class)
     { k: 'site-row', sel: '.site-list > .srow', id: (el) => clean(el.querySelector('.cl-name')), label: (id) => `Clinician: ${id}` },
     { k: 'site-cols', sel: '.site-list > .lhead', label: () => 'Clinicians list headings' },
@@ -1138,6 +1142,9 @@
 .an-fab-count[hidden],.an-panel[hidden],.an-hl[hidden]{display:none}
 .an-fab.open{z-index:61}
 @media screen and (min-width:1100px){body.an-open{padding-right:23rem}}
+/* On narrow screens the Notes button sits over a dialog's bottom right, where the mockups' dialogs keep their buttons,
+   so dialogs stop above it (selectors outrank the pages' own .modal-bg and .modal rules) */
+@media screen and (max-width:800px){body .modal-bg{padding-bottom:72px}.modal-bg .modal{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px)}}
 .an-panel{position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;width:min(23rem,100vw);background:#FBF8F1;border-left:1px dashed #A8986F;box-shadow:-8px 0 24px rgba(0,0,0,.10);font:400 15px/21px var(--font,system-ui,sans-serif);color:#1F2A33}
 .an-head{display:flex;align-items:flex-start;gap:8px;padding:12px 16px;background:repeating-linear-gradient(45deg,#F3EFE6,#F3EFE6 12px,#EFEAE0 12px,#EFEAE0 24px);border-bottom:1px dashed #A8986F}
 .an-title{font-size:17px;line-height:24px;font-weight:600}
