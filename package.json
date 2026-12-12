@@ -1,0 +1,11 @@
+{
+  "name": "aurora-clinician-dashboard-prototype",
+  "private": true,
+  "description": "Tests for the mockup's status rules and mock data. The mockup itself needs no install or build.",
+  "scripts": {
+    "test": "node --test tests/*.test.js && python3 tools/stamp.py --check"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

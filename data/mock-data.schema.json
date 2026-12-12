@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aurora-wellcome.github.io/clinician-dashboard-prototype/data/mock-data.schema.json",
+  "title": "AURORA clinician dashboard mock data (v3)",
+  "description": "The fictional data behind the v3 mockup. It describes what the dashboard is designed to show, not how a production API should send it: where the mockup stores a display string (a visit, a check-in rate), the description says what production would send instead. Checks the schema can't express, such as series lengths matching the timeline and ids matching across sections, are in tests/mock-data.test.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "timeline", "patients", "phqItemWeights", "clinicianNotes", "site", "checkinExamples", "checkins"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "about": { "type": "string" },
+    "timeline": {
+      "description": "The mockup's calendar. Text throughout the data names these dates (\"Aug 10\", \"today 09:40\"), so changing them means changing that text too.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["day0", "today", "weeks", "phqWeeks"],
+      "properties": {
+        "day0": { "$ref": "#/$defs/isoDate", "description": "Monday of week 0. Day numbers elsewhere count from here." },
+        "today": { "$ref": "#/$defs/isoDate" },
+        "weeks": { "type": "array", "minItems": 2, "items": { "type": "string" }, "description": "Labels of the weeks shown, oldest first; every weekly series has one value per week." },
+        "phqWeeks": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "description": "The week index of each PHQ-9, oldest first (every 2 weeks); phq and item9 have one value per entry." }
+      }
+    },
+    "patients": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/patient" } },
+    "phqItemWeights": {
+      "description": "Mock only: how each patient's PHQ-9 totals are spread over items 1 to 8 for the Answers by question dialog. Production would send item-level answers.",
+      "type": "object",
+      "additionalProperties": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "number", "minimum": 0 } }
+    },
+    "clinicianNotes": {
+      "description": "Your notes (draft, bead aurora-hv1): the clinician's own notes per patient id, newest first. Where they are kept is undecided.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object", "additionalProperties": false, "required": ["date", "text"],
+          "properties": { "date": { "$ref": "#/$defs/shortDate" }, "text": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "site": {
+      "description": "The site PI page (draft): one site's study clinicians, with and without the dashboard.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "pi", "consultDue", "langs", "clinicians"],
+      "properties": {
+        "name": { "type": "string" },
+        "pi": { "type": "string" },
+        "consultDue": { "type": "string", "description": "Display date of the next consultation due." },
+        "langs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/lang" }, "description": "Languages the site's handouts and crisis line are written in." },
+        "clinicians": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "dash", "weeks", "patients"],
+            "properties": {
+              "name": { "type": "string" },
+              "dash": { "type": "boolean", "description": "In the dashboard arm." },
+              "weeks": { "type": "integer", "minimum": 0, "description": "Weeks in the study." },
+              "patients": { "type": "integer", "minimum": 0 },
+              "sessions": { "type": "number", "minimum": 0, "description": "Dashboard sessions a week (dashboard arm only)." },
+              "discussions": { "type": "integer", "minimum": 0, "description": "Visits where the AURORA data were discussed (dashboard arm only)." },
+              "flagsWaiting": { "type": "integer", "minimum": 0, "description": "Safety flags without a recorded action (dashboard arm only)." }
+            }
+          }
+        }
+      }
+    },
+    "checkinExamples": {
+      "description": "The review strip's example check-ins, one for each state the Check-in page can be in.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["pid", "day", "label"],
+        "properties": { "pid": { "type": "string" }, "day": { "$ref": "#/$defs/isoDate" }, "label": { "type": "string" } }
+      }
+    },
+    "checkins": {
+      "description": "The content of the example check-ins, keyed \"<patient id>:<YYYY-MM-DD>\". Other check-ins show only their estimate, sensing and recording. Invented for the mockup; what clinicians may see of the conversations awaits the IRB.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]+:\\d{4}-\\d{2}-\\d{2}$" },
+      "additionalProperties": { "$ref": "#/$defs/checkin" }
+    }
+  },
+  "$defs": {
+    "isoDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "shortDate": { "type": "string", "pattern": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{1,2}$", "description": "A display date such as \"Aug 5\"." },
+    "lang": { "type": "string", "pattern": "^[a-z]{2}$", "description": "ISO 639-1 language code." },
+    "icon": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$", "description": "A Lucide icon name, from the page's ICONS." },
+    "score": { "type": "number", "minimum": 0, "maximum": 27, "description": "On the PHQ-9 scale." },
+    "weekly": {
+      "description": "One value per week of the timeline, oldest first; null for a week with no value (before the patient joined, or too few check-ins).",
+      "type": "array",
+      "items": { "type": ["number", "null"] }
+    },
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "first", "dx", "expectedStatus", "tenure", "visit", "visitDay", "visitRank", "weeksIn", "baseline", "est", "unc", "phq", "item9", "checkins", "flag", "changes", "goals"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+$", "description": "Used in links (#view=patient&p=<id>)." },
+        "name": { "type": "string", "description": "As shown: initial and last name." },
+        "first": { "type": "string" },
+        "dx": { "type": "string", "description": "Comorbidity shown after the name, such as \"+ GAD\"; empty if none." },
+        "lang": { "$ref": "#/$defs/lang", "description": "The language the patient chose for check-ins and handouts; English if absent." },
+        "expectedStatus": {
+          "enum": ["safety", "worse", "notimp", "nodata", "stable"],
+          "description": "The status this patient was written to show. The page doesn't read it: it computes the status with status-rules.js, and the tests check that the rules give this one. Production computes it."
+        },
+        "tenure": { "type": "number", "minimum": 0, "description": "Months in care before joining AURORA. Decides the early or established rule." },
+        "visit": { "type": "string", "description": "Next visit, as displayed (\"Thu, Aug 13, 09:00\" or \"Not scheduled\"). Production: an ISO date-time or null, where a site records visits (EHR linkage is undecided, bead aurora-8ok)." },
+        "visitDay": { "type": "string", "description": "Weekday of the next visit, or empty. Derived in production." },
+        "visitRank": { "type": ["number", "null"], "description": "Order of the next visit, soonest first; null when none is scheduled. Derived in production." },
+        "weeksIn": { "type": "integer", "minimum": 0, "description": "Weeks in AURORA." },
+        "baseline": { "oneOf": [{ "$ref": "#/$defs/score" }, { "type": "null" }], "description": "The patient's typical AI estimate in their first weeks in AURORA; null if no estimate yet. The method is to be agreed with Deliberate." },
+        "est": { "oneOf": [{ "$ref": "#/$defs/weekly" }, { "type": "null" }], "description": "Weekly AI severity estimate (AI-COA, Deliberate), smoothed; null if no estimate yet." },
+        "unc": { "oneOf": [{ "$ref": "#/$defs/weekly" }, { "type": "null" }], "description": "Half-width of the estimate's uncertainty interval, per week. How it is computed is to be agreed with Deliberate." },
+        "phq": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/score" }, { "type": "null" }] }, "description": "PHQ-9 totals, one per timeline.phqWeeks entry; null if missed or before joining." },
+        "item9": { "type": "array", "items": { "enum": [0, 1, 2, 3, null] }, "description": "PHQ-9 item 9 answers, aligned with phq. 1 or more raises a safety flag that arrives without study team review." },
+        "checkins": { "type": "string", "pattern": "^\\d+/\\d+$", "description": "Check-ins completed / expected in the last 14 days, such as \"10/12\". Production: two integers." },
+        "ciPattern": { "type": "string", "pattern": "^[01]+$", "description": "Mock only: which of the last 14 days' expected check-ins were done (1) or missed (0), oldest first, where the mockup fixes them. Production sends the check-in log." },
+        "flag": { "type": "string", "description": "The short line shown under the patient's name in the caseload; empty for none. In production, built from the events below." },
+        "flagIcon": { "$ref": "#/$defs/icon" },
+        "flagNote": { "type": "string" },
+        "flagAi": { "type": "boolean", "description": "The flag comes from AI (labeled \"(AI)\")." },
+        "safety": {
+          "description": "A safety flag, which puts the patient first in the caseload. Typed in for the mockup; in production it comes from the study team's review of AI-detected risk, or from PHQ-9 item 9.",
+          "type": "object", "additionalProperties": false, "required": ["head", "note", "when", "ci"],
+          "properties": {
+            "head": { "type": "string" }, "note": { "type": "string" }, "when": { "type": "string" },
+            "ci": { "$ref": "#/$defs/isoDate", "description": "The check-in or PHQ-9 it came from." }
+          }
+        },
+        "changes": {
+          "description": "What changed: the list on the patient page.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["icon", "title", "src"],
+            "properties": {
+              "icon": { "$ref": "#/$defs/icon" },
+              "title": { "type": "string" },
+              "src": { "type": "string", "description": "Where it comes from: sensors, a check-in, the PHQ-9, study team review." },
+              "ai": { "type": "boolean", "description": "Written or extracted by AI (labeled \"(AI)\")." },
+              "cls": { "enum": ["flag-safety"] },
+              "quote": { "type": "string", "description": "The patient's own words." },
+              "goal": { "type": "string", "description": "The goal it bears on, in the patient's words." },
+              "link": { "enum": ["check-in"] },
+              "ci": { "$ref": "#/$defs/isoDate" },
+              "ciAt": { "type": "string", "description": "The transcript passage it cites." }
+            }
+          }
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["icon", "text", "status", "handoutStatus"],
+            "properties": {
+              "icon": { "$ref": "#/$defs/icon" },
+              "text": { "type": "string", "description": "In the patient's words." },
+              "status": { "type": "string" },
+              "handoutStatus": { "type": "string", "description": "The status as the handout words it for the patient." }
+            }
+          }
+        },
+        "events": {
+          "description": "Events marked on the trend chart, such as a medication change.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["icon", "week", "label"],
+            "properties": { "icon": { "$ref": "#/$defs/icon" }, "week": { "type": "number", "minimum": 0 }, "label": { "type": "string" } }
+          }
+        },
+        "drivers": {
+          "description": "Phone sensing (Behapp), weekly means; patients without them get a steady mock pattern. Which features and how they are derived are to be agreed.",
+          "type": "object", "additionalProperties": false, "required": ["sleep", "steps", "contact"],
+          "properties": {
+            "sleep": { "$ref": "#/$defs/weekly", "description": "Hours a night." },
+            "steps": { "$ref": "#/$defs/weekly", "description": "Thousands of steps a day." },
+            "contact": { "$ref": "#/$defs/weekly", "description": "Calls and messages a day." }
+          }
+        },
+        "handout": { "type": "array", "items": { "type": "string" }, "description": "The handout's AI-written lines for this patient, which the clinician can edit." }
+      }
+    },
+    "checkin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "min", "face", "est"],
+      "properties": {
+        "time": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "min": { "type": "number", "minimum": 0, "description": "Length in minutes." },
+        "face": { "type": "number", "minimum": 0, "maximum": 1, "description": "Share of the time the face was in view." },
+        "est": { "oneOf": [{ "$ref": "#/$defs/score" }, { "type": "null" }], "description": "This check-in's own estimate, or null when withheld (too short)." },
+        "short": { "type": "boolean", "description": "Too short for an estimate." },
+        "lang": { "type": "string", "description": "The conversation's language, if not English." },
+        "safety": {
+          "description": "AI-detected risk: pending study team review, or reviewed.",
+          "type": "object", "additionalProperties": false, "required": ["kind"],
+          "properties": {
+            "kind": { "enum": ["pending", "reviewed"] },
+            "level": { "type": "string" },
+            "at": { "type": "array", "prefixItems": [{ "type": "integer" }, { "type": "string" }], "minItems": 2, "maxItems": 2, "description": "When reviewed: [day number from timeline.day0, \"HH:MM\"]." },
+            "detail": { "type": "string" },
+            "quote": { "type": "string" },
+            "passage": { "type": "string", "description": "The transcript passage it cites." }
+          }
+        },
+        "topics": {
+          "description": "The AI summary, each topic citing a passage of the transcript.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["icon", "text"],
+            "properties": {
+              "icon": { "$ref": "#/$defs/icon" },
+              "text": { "type": "string" },
+              "isNew": { "type": "boolean" },
+              "life": { "type": "boolean", "description": "A life event." },
+              "quote": { "type": "string" },
+              "tr": { "type": "string", "description": "The quote's translation into English." },
+              "at": { "type": "string", "description": "The passage it cites." }
+            }
+          }
+        },
+        "symptoms": { "type": "array", "items": { "type": "string" }, "description": "Symptoms the conversation touched on." },
+        "sensing": {
+          "type": "object", "additionalProperties": false, "required": ["sleep", "steps", "contact"],
+          "properties": { "sleep": { "type": "number" }, "steps": { "type": "number" }, "contact": { "type": "number" } }
+        },
+        "lines": {
+          "description": "The transcript: [speaker (a = AI agent, p = patient), text, passage or null, English translation].",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [{ "enum": ["a", "p"] }, { "type": "string" }, { "type": ["string", "null"] }, { "type": "string" }],
+            "minItems": 2, "maxItems": 4
+          }
+        }
+      }
+    }
+  }
+}

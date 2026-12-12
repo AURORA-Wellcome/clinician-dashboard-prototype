@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURORA clinician dashboard v3</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="./mock-data.js?v=e0007ba962"></script>
+<script src="./status-rules.js?v=dc506b652f"></script>
 <script src="./support.js?v=8fe7df7440"></script>
 </head>
 <body>
@@ -1432,18 +1434,23 @@ textarea.set-input{resize:vertical}
 // Icons: Lucide v0.460.0 (lucide.dev), ISC license. Geometry only.
 const ICONS = {"briefcase":[["path",{"d":"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"}],["rect",{"width":"20","height":"14","x":"2","y":"6","rx":"2"}]],"building-2":[["path",{"d":"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"}],["path",{"d":"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"}],["path",{"d":"M10 6h4"}],["path",{"d":"M10 10h4"}],["path",{"d":"M10 14h4"}],["path",{"d":"M10 18h4"}]],"calendar":[["path",{"d":"M8 2v4"}],["path",{"d":"M16 2v4"}],["rect",{"width":"18","height":"18","x":"3","y":"4","rx":"2"}],["path",{"d":"M3 10h18"}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"}],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}],["path",{"d":"M12 11h4"}],["path",{"d":"M12 16h4"}],["path",{"d":"M8 11h.01"}],["path",{"d":"M8 16h.01"}]],"dumbbell":[["path",{"d":"M14.4 14.4 9.6 9.6"}],["path",{"d":"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"}],["path",{"d":"m21.5 21.5-1.4-1.4"}],["path",{"d":"M3.9 3.9 2.5 2.5"}],["path",{"d":"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"}]],"file-text":[["path",{"d":"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"}],["path",{"d":"M14 2v4a2 2 0 0 0 2 2h4"}],["path",{"d":"M10 9H8"}],["path",{"d":"M16 13H8"}],["path",{"d":"M16 17H8"}]],"footprints":[["path",{"d":"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"}],["path",{"d":"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"}],["path",{"d":"M16 17h4"}],["path",{"d":"M4 13h4"}]],"log-in":[["path",{"d":"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"}],["polyline",{"points":"10 17 15 12 10 7"}],["line",{"x1":"15","x2":"3","y1":"12","y2":"12"}]],"message-square":[["path",{"d":"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"}]],"moon":[["path",{"d":"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"}]],"notebook-pen":[["path",{"d":"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"}],["path",{"d":"M2 6h4"}],["path",{"d":"M2 10h4"}],["path",{"d":"M2 14h4"}],["path",{"d":"M2 18h4"}],["path",{"d":"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"}]],"pencil":[["path",{"d":"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"}],["path",{"d":"m15 5 4 4"}]],"phone":[["path",{"d":"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"}]],"pill-bottle":[["path",{"d":"M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"}],["path",{"d":"M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"}],["rect",{"width":"16","height":"5","x":"4","y":"2","rx":"1"}]],"printer":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1"}]],"settings":[["path",{"d":"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"shield":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}]],"sun":[["circle",{"cx":"12","cy":"12","r":"4"}],["path",{"d":"M12 2v2"}],["path",{"d":"M12 20v2"}],["path",{"d":"m4.93 4.93 1.41 1.41"}],["path",{"d":"m17.66 17.66 1.41 1.41"}],["path",{"d":"M2 12h2"}],["path",{"d":"M20 12h2"}],["path",{"d":"m6.34 17.66-1.41 1.41"}],["path",{"d":"m19.07 4.93-1.41 1.41"}]],"user":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"}],["circle",{"cx":"12","cy":"7","r":"4"}]],"user-cog":[["circle",{"cx":"18","cy":"15","r":"3"}],["circle",{"cx":"9","cy":"7","r":"4"}],["path",{"d":"M10 15H6a4 4 0 0 0-4 4v2"}],["path",{"d":"m21.7 16.4-.9-.3"}],["path",{"d":"m15.2 13.9-.9-.3"}],["path",{"d":"m16.6 18.7.3-.9"}],["path",{"d":"m19.1 12.2.3-.9"}],["path",{"d":"m19.6 18.7-.4-1"}],["path",{"d":"m16.8 12.3-.4-1"}],["path",{"d":"m14.3 16.6 1-.4"}],["path",{"d":"m20.7 13.8 1-.4"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["path",{"d":"M16 3.13a4 4 0 0 1 0 7.75"}]]};
 
-// Mock data: pseudo-realistic, no real patients. Weeks run Monday to Monday, May 25 to Aug 10; "today" is Wed, Aug 12.
-const WEEKS = ['May 25', 'Jun 1', 'Jun 8', 'Jun 15', 'Jun 22', 'Jun 29', 'Jul 6', 'Jul 13', 'Jul 20', 'Jul 27', 'Aug 3', 'Aug 10'];
-const PHQ_WEEKS = [1, 3, 5, 7, 9, 11]; // PHQ-9 every 2 weeks
-const U3 = Array(12).fill(3);
+// Mock data: pseudo-realistic, no real patients. It is in data/mock-data.json, which mock-data.js carries to the page as
+// window.AURORA_MOCK (see data/README.md). Weeks run Monday to Monday, May 25 to Aug 10; "today" is Wed, Aug 12.
+const MOCK = window.AURORA_MOCK;
+const WEEKS = MOCK.timeline.weeks;
+const PHQ_WEEKS = MOCK.timeline.phqWeeks; // PHQ-9 every 2 weeks
+const TIMELINE = { nWeeks: WEEKS.length, phqWeeks: PHQ_WEEKS };
 const NOT_SCHEDULED = 99;
-const TODAY = new Date(2026, 7, 12); // Wed, Aug 12, 2026
-const DAY0 = new Date(2026, 4, 25); // Mon, May 25, 2026, the start of week 0
+const dateOfIso = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const TODAY = dateOfIso(MOCK.timeline.today); // Wed, Aug 12, 2026
+const DAY0 = dateOfIso(MOCK.timeline.day0); // Mon, May 25, 2026, the start of week 0
+// The date d days after DAY0
+const dayDate = (d) => new Date(DAY0.getFullYear(), DAY0.getMonth(), DAY0.getDate() + d);
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DAY_FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const MAX = 27;
+const MAX = AuroraRules.MAX;
 
 // Shapes keep status readable without color: square, triangle, flat bar, half circle, circle
 const STATUS = {
@@ -1457,165 +1464,14 @@ const GROUP_ORDER = ['safety', 'worse', 'notimp', 'nodata', 'stable'];
 
 // Safety flags follow the October 19 design: AI-detected risk is reviewed by the study team first
 // (moderate risk = flag here; high risk = email); a PHQ-9 item 9 of 1 or more arrives unreviewed.
-const PATIENTS = [
-  { id: 'osei', name: 'R. Osei', first: 'Ruth', dx: '+ GAD', status: 'safety',
-    tenure: 10,
-    visit: 'Thu, Aug 13, 09:00', visitDay: 'Thursday', visitRank: 1, weeksIn: 11,
-    baseline: 14, est: [14, 14, 15, 14, 15, 16, 17, 18, 18, 19, 20, 21], unc: U3,
-    phq: [14, 14, 16, 17, 19, 20], item9: [0, 0, 0, 1, 0, 0], checkins: '10/12',
-    flagIcon: 'shield', flag: 'Safety review: moderate risk', flagNote: 'today 09:40',
-    safety: { head: 'Moderate risk', note: 'Reviewed by the study team', when: 'Today 09:40', ci: '2026-08-11' },
-    changes: [
-      { icon: 'shield', title: 'Passive thoughts of death in Tuesday’s check-in', src: 'Study team review, today 09:40: moderate risk, no plan or intent mentioned; crisis contacts were shown during the check-in', cls: 'flag-safety', link: 'check-in', ci: '2026-08-11' },
-      { icon: 'briefcase', title: 'Worry about losing her job came up in 4 check-ins', src: 'From check-in conversations', ai: true }
-    ],
-    goals: [{ icon: 'moon', text: 'Sleep without waking at 4 am', status: 'harder lately (last week)', handoutStatus: 'harder lately' }] },
-  { id: 'whitfield', name: 'J. Whitfield', first: 'James', dx: '', status: 'safety',
-    tenure: 14,
-    visit: 'Fri, Aug 14, 15:30', visitDay: 'Friday', visitRank: 4, weeksIn: 11,
-    baseline: 16, est: [16, 16, 17, 16, 17, 18, 19, 20, 22, 22, 24, 25], unc: U3,
-    phq: [16, 16, 18, 20, 22, 24], item9: [0, 0, 1, 1, 1, 2], checkins: '11/12',
-    flagIcon: 'clipboard-list', flag: 'PHQ-9 item 9 = 2', flagNote: 'not reviewed, Aug 10',
-    safety: { head: 'Item 9 = 2', note: 'Not reviewed by the study team', when: 'PHQ-9 on Mon, Aug 10', ci: '2026-08-10' },
-    changes: [
-      { icon: 'clipboard-list', title: 'Thoughts of being better off dead or of hurting himself, on more than half the days', src: 'PHQ-9 item 9 = 2 on Mon, Aug 10, not reviewed by the study team; above 0 at the last 4 PHQ-9s', cls: 'flag-safety' }
-    ],
-    goals: [{ icon: 'dumbbell', text: 'Keep going to the gym twice a week', status: 'not mentioned for 4 weeks', handoutStatus: 'not mentioned lately' }] },
-  { id: 'delgado', name: 'M. Delgado', first: 'Maria', dx: '', status: 'worse',
-    tenure: 2,
-    visit: 'Thu, Aug 13, 14:00', visitDay: 'Thursday', visitRank: 3, weeksIn: 11,
-    baseline: 12, est: [13, 12, 12, 11, 11, 12, 13, 15, 17, 18, 20, 21], unc: [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4],
-    phq: [12, 11, 11, 14, 17, 20], item9: [0, 0, 0, 0, 0, 0], checkins: '9/12',
-    drivers: { sleep: [7.1, 7.0, 7.2, 7.0, 7.1, 6.9, 6.8, 6.6, 6.2, 5.9, 5.8, 5.6], steps: [7.5, 7.8, 7.2, 7.6, 7.4, 7.7, 7.1, 6.0, 4.1, 3.5, 3.2, 3.0], contact: [9, 8, 9, 10, 9, 9, 8, 8, 7, 7, 8, 7] },
-    flagIcon: 'pill-bottle', flag: 'Reports stopping sertraline', flagAi: true,
-    events: [{ icon: 'pill-bottle', week: 9.4, label: 'Reports stopping sertraline (AI)' }],
-    changes: [
-      { icon: 'pill-bottle', title: 'Reports stopping sertraline about 2 weeks ago', src: 'From a check-in conversation', ai: true, quote: 'made me feel flat', link: 'check-in', ci: '2026-07-30', ciAt: 'med' },
-      { icon: 'moon', title: 'Sleep 40% more broken than usual for the last 3 nights', src: 'Phone sensors', goal: 'Sleep through the night' },
-      { icon: 'footprints', title: 'Morning walks stopped 3 weeks ago', src: 'From check-ins', ai: true, goal: 'Get back to morning walks with Ana' }
-    ],
-    goals: [
-      { icon: 'moon', text: 'Sleep through the night', status: 'harder lately (2 weeks ago)', handoutStatus: 'harder lately' },
-      { icon: 'footprints', text: 'Get back to morning walks with Ana', status: 'on pause (3 weeks ago)', handoutStatus: 'on pause for now' },
-      { icon: 'briefcase', text: 'Feel like myself at work again', status: 'some better days (last week)', handoutStatus: 'some better days' }
-    ],
-    handout: ['Your questionnaire scores have gone up over the last few weeks compared with the month before, especially on the questions about sleep and energy.'] },
-  { id: 'fernandez', name: 'A. Fernández', first: 'Alejandro', dx: '+ GAD', status: 'worse',
-    tenure: 6, lang: 'es',
-    visit: 'Mon, Aug 17, 13:00', visitDay: 'Monday', visitRank: 5, weeksIn: 11,
-    baseline: 11, est: [10, 11, 11, 11, 12, 12, 13, 14, 15, 15, 16, 17], unc: U3,
-    phq: [11, 11, 12, 14, 15, 16], item9: [0, 0, 0, 0, 0, 0], checkins: '10/12',
-    flagIcon: 'pill-bottle', flag: 'Rising since medication change', flagAi: true,
-    events: [{ icon: 'pill-bottle', week: 7, label: 'Medication change (AI)' }],
-    changes: [{ icon: 'pill-bottle', title: 'Severity rising since a medication change 5 weeks ago', src: 'Reported in check-ins', ai: true }],
-    goals: [] },
-  { id: 'nguyen', name: 'T. Nguyen', first: 'Thanh', dx: '', status: 'worse',
-    tenure: 9,
-    visit: 'Wed, Aug 19, 10:30', visitDay: 'Wednesday', visitRank: 7, weeksIn: 11,
-    baseline: 13, est: [12, 13, 13, 13, 14, 15, 15, 16, 17, 17, 18, 19], unc: [4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5],
-    phq: [13, 13, 15, null, 17, null], item9: [0, 0, 0, null, 0, null], checkins: '6/12',
-    ciPattern: '111101100000', flagIcon: 'message-square', flag: 'Few check-ins',
-    drivers: { sleep: [6.9, 7.0, 6.8, 7.0, 6.9, 6.8, 6.9, 6.7, 6.8, 6.6, 6.7, 6.5], steps: [6.2, 6.0, 6.3, 6.1, 5.9, 6.0, 5.8, 5.9, 5.7, 5.8, 5.6, 5.7], contact: [9, 9, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5] },
-    changes: [{ icon: 'message-square', title: 'Fewer check-ins: 6 of 12 in the last 14 days', src: 'Check-in log: the AI severity estimate is less certain, and the last PHQ-9 was missed' }],
-    goals: [] },
-  { id: 'mensah', name: 'K. Mensah', first: 'Kwame', dx: '', status: 'worse',
-    tenure: 20,
-    visit: 'Not scheduled', visitDay: '', visitRank: NOT_SCHEDULED, weeksIn: 11,
-    baseline: 10, est: [10, 10, 9, 10, 10, 11, 11, 12, 13, 14, 15, 16], unc: U3,
-    phq: [10, 10, 11, 12, 14, 15], item9: [0, 0, 0, 0, 0, 0], checkins: '11/12',
-    drivers: { sleep: [7.2, 7.3, 7.1, 7.2, 7.0, 7.2, 7.1, 6.9, 6.8, 6.5, 6.0, 5.7], steps: [5.1, 5.3, 5.0, 5.2, 5.1, 4.9, 5.0, 4.8, 4.9, 4.7, 4.6, 4.5], contact: [6, 6, 7, 6, 6, 6, 5, 6, 5, 5, 5, 5] },
-    flagIcon: 'moon', flag: 'Broken sleep, 3 nights',
-    changes: [
-      { icon: 'moon', title: 'Sleep more broken than usual for 3 nights', src: 'Phone sensors' },
-      { icon: 'calendar', title: 'No visit scheduled', src: 'Last visit 5 weeks ago' }
-    ],
-    goals: [] },
-  { id: 'santoso', name: 'P. Santoso', first: 'Putri', dx: '', status: 'nodata',
-    tenure: 5,
-    visit: 'Not scheduled', visitDay: '', visitRank: NOT_SCHEDULED, weeksIn: 3,
-    baseline: null, est: null, unc: null,
-    phq: [null, null, null, null, 11, null], item9: [null, null, null, null, 0, null], checkins: '2/12',
-    ciPattern: '110000000000', flagIcon: 'message-square', flag: 'No AI severity estimate yet',
-    changes: [{ icon: 'message-square', title: 'Only 2 of 12 check-ins in the last 14 days', src: 'Check-in log: no AI severity estimate until there are more check-ins' }],
-    goals: [] },
-  { id: 'kaur', name: 'S. Kaur', first: 'Simran', dx: '', status: 'stable',
-    tenure: 4,
-    visit: 'Thu, Aug 13, 11:15', visitDay: 'Thursday', visitRank: 2, weeksIn: 11,
-    baseline: 14, est: [14, 14, 13, 12, 11, 10, 9, 9, 8, 8, 7, 7], unc: U3,
-    phq: [14, 12, 10, 9, 8, 7], item9: [0, 0, 0, 0, 0, 0], checkins: '12/12',
-    flag: '', changes: [],
-    goals: [{ icon: 'briefcase', text: 'Back to full days at work', status: 'some better days (last week)', handoutStatus: 'some better days' }] },
-  { id: 'brooks', name: 'L. Brooks', first: 'Lena', dx: '', status: 'stable',
-    tenure: 30,
-    visit: 'Tue, Aug 18, 16:15', visitDay: 'Tuesday', visitRank: 6, weeksIn: 11,
-    baseline: 8, est: [8, 8, 7, 7, 8, 7, 6, 7, 6, 6, 7, 7], unc: U3,
-    phq: [8, 7, 7, 7, 6, 7], item9: [0, 0, 0, 0, 0, 0], checkins: '11/12',
-    flag: '', changes: [], goals: [] },
-  { id: 'ortiz', name: 'D. Ortiz', first: 'Diego', dx: '', status: 'stable',
-    tenure: 18,
-    visit: 'Fri, Aug 21, 09:30', visitDay: 'Friday', visitRank: 8, weeksIn: 11,
-    baseline: 12, est: [12, 12, 11, 12, 12, 11, 12, 11, 12, 11, 11, 11], unc: U3,
-    phq: [12, 12, 12, 11, 11, 11], item9: [0, 0, 0, 0, 0, 0], checkins: '12/12',
-    drivers: { sleep: [6.1, 6.0, 6.2, 6.1, 6.0, 6.1, 6.2, 6.0, 6.1, 6.0, 6.1, 6.0], steps: [3.2, 3.1, 3.3, 3.2, 3.0, 3.1, 3.2, 3.1, 3.0, 3.2, 3.1, 3.1], contact: [3, 3, 4, 3, 3, 3, 3, 4, 3, 3, 3, 3] },
-    flag: '', changes: [{ icon: 'clipboard-list', title: 'Symptoms steady around 11 for 12 weeks', src: 'AI severity estimate and PHQ-9 agree, 21 months in care' }], goals: [] },
-  { id: 'haddad', name: 'R. Haddad', first: 'Rana', dx: '', status: 'notimp',
-    tenure: 0.5,
-    visit: 'Mon, Aug 17, 09:30', visitDay: 'Monday', visitRank: 4.5, weeksIn: 8,
-    baseline: 18, est: [null, null, null, 18, 18, 17, 18, 17, 17, 18, 18, 17], unc: U3,
-    phq: [null, 18, 17, 18, 17, 17], item9: [null, 0, 0, 0, 0, 0], checkins: '11/12',
-    drivers: { sleep: [null, null, null, 6.4, 6.5, 6.3, 6.4, 6.4, 6.3, 6.5, 6.4, 6.3], steps: [null, null, null, 4.1, 4.0, 4.2, 3.9, 4.0, 4.1, 3.9, 4.0, 4.0], contact: [null, null, null, 5, 5, 6, 5, 5, 5, 4, 5, 5] },
-    flag: '', changes: [{ icon: 'clipboard-list', title: 'Little change since starting care 2 months ago', src: 'AI severity estimate and PHQ-9: above the expected range for the first 3 months of care' }],
-    goals: [{ icon: 'briefcase', text: 'Get through a full week at work', status: 'no change yet', handoutStatus: 'no change yet' }] },
-  { id: 'novak', name: 'B. Novak', first: 'Bojan', dx: '', status: 'notimp',
-    tenure: 9,
-    visit: 'Wed, Aug 19, 15:00', visitDay: 'Wednesday', visitRank: 7.5, weeksIn: 6,
-    baseline: null, est: null, unc: null,
-    phq: [null, null, 15, 14, 16, 15], item9: [null, null, 0, 0, 0, 0], checkins: '2/12',
-    ciPattern: '100000000010',
-    flag: '', changes: [{ icon: 'message-square', title: 'Only 2 of 12 check-ins in the last 14 days', src: 'Check-in log: no AI severity estimate, so in this trial the trend is judged from the PHQ-9' }],
-    goals: [] }
-];
+// A patient with no visit scheduled has no visitRank in the data, and sorts last.
+const PATIENTS = MOCK.patients.map((p) => ({ ...p, visitRank: p.visitRank ?? NOT_SCHEDULED }));
 
-// Off-track rules (Study design/Measurement/AURORA_additional_data_collection.md, section 5), run on the AI estimate.
-// Under 3 months in care: above the expected range for 2 weeks in a row, after a 4-week grace period.
-// From 3 months: 10 or more for 2 weeks in a row. At any time: 6 or more above baseline. In this trial only,
-// if check-ins are too few for an estimate, the same rules run on the PHQ-9 (labeled, and logged by source).
-// Mock thresholds on the PHQ-9 scale: placeholders until set from the estimate's measured reliable change (bead aurora-dey).
-const RULES = { earlyMonths: 3, deterioration: 6, persistence: 10, graceWeeks: 4 };
-const expectedRange = (base, t) => { const mid = base * (1 - 0.4 * (1 - Math.exp(-t / 5))); return { mid, hi: Math.min(MAX, mid + 3), lo: Math.max(0, mid - 3) }; };
-function offTrack(p, cn, cd) {
-  const lastW = WEEKS.length - 1, x0 = Math.max(0, lastW - p.weeksIn);
-  const months = p.tenure + p.weeksIn / 4.35;
-  const branch = months < RULES.earlyMonths ? 'early' : 'established';
-  const useAI = !!p.est && cn / cd >= 0.25;
-  const series = useAI ? p.est.map((v, i) => [i, v]).filter(([i, v]) => i >= x0 && v != null)
-    : PHQ_WEEKS.map((w, k) => [w, p.phq[k]]).filter(([w, v]) => w >= x0 && v != null);
-  const res = { kind: null, branch, months, source: useAI ? 'AI' : 'PHQ-9', enough: series.length >= 2 };
-  if (!res.enough) return res;
-  const base = useAI ? p.baseline : series[0][1];
-  const [lw, lv] = series[series.length - 1], [pw, pv] = series[series.length - 2];
-  if (base != null && lv - base >= RULES.deterioration) return { ...res, kind: 'worse' };
-  if (branch === 'early') {
-    if (lw - x0 >= RULES.graceWeeks && lv > expectedRange(base, lw - x0).hi && pv > expectedRange(base, pw - x0).hi) return { ...res, kind: 'notimp', reason: 'Not improving as expected' };
-  } else if (lv >= RULES.persistence && pv >= RULES.persistence) {
-    return { ...res, kind: 'notimp', reason: 'Still symptomatic' };
-  }
-  return res;
-}
-// Improving: weeks over which the AI estimate has come down steadily, ending now. The longest span of 4 or more
-// weeks with no weekly rise of more than 1 point and a net fall of 3 or more; 0 if none. Shown only for patients
-// on track, as a note, never as a status (mock rule, to set with the estimate's measured reliability).
-const improvingWeeks = (p) => {
-  if (!p.est) return 0;
-  const last = p.est.length - 1;
-  let best = 0;
-  for (let k = 1; k <= last; k++) {
-    const i = last - k;
-    if (p.est[i] == null || p.est[i + 1] - p.est[i] > 1) break;
-    if (k >= 4 && p.est[i] - p.est[last] >= 3) best = k;
-  }
-  return best;
-};
+// The status rules (Worse than baseline, Not improving, Too few check-ins, On track) and the Improving note are in
+// status-rules.js, with their tests in tests/status-rules.test.js.
+const { RULES, expectedRange } = AuroraRules;
+const offTrack = (p, cn, cd) => AuroraRules.offTrack(p, cn, cd, TIMELINE);
+const improvingWeeks = AuroraRules.improvingWeeks;
 // Phone-sensing drivers (weekly means). Patients without mock values get a steady pattern.
 const driversOf = (p) => {
   if (p.drivers) return p.drivers;
@@ -1640,7 +1496,7 @@ const bandRange = (v) => {
 // symptoms, and item 9 keeps its recorded answer
 const PHQ_ITEMS = ['Little interest or pleasure in doing things', 'Feeling down, depressed or hopeless', 'Trouble falling or staying asleep, or sleeping too much', 'Feeling tired or having little energy', 'Poor appetite or overeating', 'Feeling bad about yourself, or like a failure', 'Trouble concentrating on things', 'Moving or speaking slowly, or being fidgety or restless', 'Thoughts that you would be better off dead, or of hurting yourself'];
 const PHQ_ANCHORS = ['Not at all', 'Several days', 'More than half the days', 'Nearly every day'];
-const ITEM_W = { delgado: [2, 3, 4, 3, 1, 1, 3, 1], osei: [2, 4, 2, 2, 1, 4, 2, 1], whitfield: [2, 4, 3, 2, 2, 2, 2, 1], fernandez: [2, 3, 2, 2, 3, 2, 1, 1], nguyen: [3, 2, 2, 3, 1, 2, 2, 2] };
+const ITEM_W = MOCK.phqItemWeights;
 const phqItems = (P, k) => {
   if (k < 0 || P.phq[k] == null) return null;
   const i9 = Math.min(3, P.item9[k] || 0), rest = Math.max(0, Math.min(24, P.phq[k] - i9));
@@ -1659,7 +1515,7 @@ const signed = (d) => (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d);
 // follow the patient's rate. Days count from Mon, May 25 (day 0); today, Wed, Aug 12, is day 79.
 const TODAY_D = Math.round((TODAY - DAY0) / 864e5);
 const RECENT = [];
-for (let d = TODAY_D - 13; d <= TODAY_D; d++) if (new Date(2026, 4, 25 + d).getDay() !== 0) RECENT.push(d);
+for (let d = TODAY_D - 13; d <= TODAY_D; d++) if (dayDate(d).getDay() !== 0) RECENT.push(d);
 const seedOf = (p) => [...p.id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const rateOf = (p) => p.checkins.split('/').map(Number);
 // The tile's 14 days, oldest first: misses spread out unless the mock data fixes them
@@ -1669,7 +1525,7 @@ const ciPatOf = (p) => p.ciPattern || (() => {
   return a.join('');
 })();
 const checkinOn = (p, d) => {
-  if (new Date(2026, 4, 25 + d).getDay() === 0) return 'none scheduled';
+  if (dayDate(d).getDay() === 0) return 'none scheduled';
   const j = RECENT.indexOf(d);
   if (j >= 0) return ciPatOf(p)[j] === '1' ? 'completed' : 'missed';
   const [cn, cd] = rateOf(p);
@@ -1677,48 +1533,29 @@ const checkinOn = (p, d) => {
 };
 const startDay = (p) => Math.max(0, WEEKS.length - 1 - p.weeksIn) * 7;
 // Your notes (draft, mock): the clinician's own notes about a patient, newest first
-const CLIN_NOTES = {
-  osei: [{ date: 'Aug 5', text: 'Work stress up since the reorganization. Agreed to try a wind-down routine for the 4 am waking.' }],
-  delgado: [{ date: 'Jul 27', text: 'Stopped sertraline about two weeks ago because of side effects. Will raise it with the prescriber; check mood and sleep next session.' }]
-};
+const CLIN_NOTES = MOCK.clinicianNotes;
 
 // Site PI page (draft, mock): Site 03's study clinicians, with and without the dashboard. Dr. Okafor's patients are
 // the caseload's twelve.
-const SITE = {
-  name: 'Site 03', pi: 'Dr. L. Ramos', consultDue: 'September 30', langs: ['en', 'es'],
-  clinicians: [
-    { name: 'Dr. E. Okafor', dash: true, weeks: 14, patients: 12, sessions: 3.4, discussions: 9, flagsWaiting: 0 },
-    { name: 'Dr. J. Lindqvist', dash: true, weeks: 9, patients: 6, sessions: 0.8, discussions: 2, flagsWaiting: 2 },
-    { name: 'Dr. S. Adeyemi', dash: false, weeks: 7, patients: 4 },
-    { name: 'Dr. K. Morales', dash: false, weeks: 4, patients: 0 }
-  ]
-};
+const SITE = MOCK.site;
 // Past clinic visits, for the trend chart (mock): the patient's usual slot, counting back from the next visit to when
 // they joined, weekly, or every 2 weeks when the next visit is a week or more away. A patient with no visit scheduled
 // last came 16 days ago, every 2 weeks before that.
 const visitDaysOf = (p) => {
   const m = /^\w{3}, (\w{3}) (\d+)/.exec(p.visit);
-  const next = m ? Math.round((new Date(2026, MONTHS.indexOf(m[1]), Number(m[2])) - DAY0) / 864e5) : null;
+  const next = m ? Math.round((new Date(TODAY.getFullYear(), MONTHS.indexOf(m[1]), Number(m[2])) - DAY0) / 864e5) : null;
   const step = next == null || next - TODAY_D >= 7 ? 14 : 7;
   const out = [];
   for (let d = next == null ? TODAY_D - 16 : next - step; d >= startDay(p); d -= step) out.unshift(d);
   return out;
 };
 const checkinDays = (p) => { const out = []; for (let d = startDay(p); d <= TODAY_D; d++) if (checkinOn(p, d) === 'completed') out.push(d); return out; };
-const isoOf = (d) => { const t = new Date(2026, 4, 25 + d); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const isoOf = (d) => { const t = dayDate(d); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
 const dayOfIso = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - DAY0) / 864e5) : null; };
-const shortDate = (d) => { const t = new Date(2026, 4, 25 + d); return `${DOW[t.getDay()]}, ${MONTHS[t.getMonth()]} ${t.getDate()}`; };
+const shortDate = (d) => { const t = dayDate(d); return `${DOW[t.getDay()]}, ${MONTHS[t.getMonth()]} ${t.getDate()}`; };
 
 // Check-in page (draft). The review strip's examples, one for each state the page can be in.
-const EXAMPLES = [
-  { pid: 'delgado', day: '2026-08-10', label: 'Worsening' },
-  { pid: 'osei', day: '2026-08-11', label: 'Safety review' },
-  { pid: 'fernandez', day: '2026-08-12', label: 'Awaiting review' },
-  { pid: 'whitfield', day: '2026-08-10', label: 'Item 9' },
-  { pid: 'fernandez', day: '2026-08-11', label: 'Spanish' },
-  { pid: 'haddad', day: '2026-08-11', label: 'Routine' },
-  { pid: 'nguyen', day: '2026-08-06', label: 'Too short' }
-];
+const EXAMPLES = MOCK.checkinExamples;
 // A patient's check-in page opens on their example, or else their latest check-in
 const defaultCheckin = (p) => { const ex = EXAMPLES.find((e) => e.pid === p.id), list = checkinDays(p); return ex ? dayOfIso(ex.day) : list[list.length - 1]; };
 const resolveCday = (pid, iso) => {
@@ -1729,125 +1566,7 @@ const resolveCday = (pid, iso) => {
 // The examples' content, invented for the mockup. Other check-ins show their estimate, sensing and recording only.
 // topics: the AI summary (at: the passage it cites); lines: the transcript, [speaker, text, passage, translation];
 // est: this check-in's own estimate, or null when withheld; face: share of the time the face was in view.
-const CHECKIN_NOTES = {
-  'delgado:2026-07-30': {
-    time: '19:05', min: 5, face: 0.9, est: 18,
-    topics: [
-      { icon: 'pill-bottle', text: 'Stopped sertraline a few days ago', isNew: true, quote: 'it made me feel flat', at: 'med' },
-      { icon: 'footprints', text: 'No morning walk this week', isNew: true, quote: 'I didn’t have the energy', at: 'walk' },
-      { icon: 'moon', text: 'Sleep mostly fine; a couple of early mornings', at: 'sleep' }
-    ],
-    symptoms: ['Energy', 'Interest'],
-    lines: [
-      ['a', 'How have things been with your medication?'],
-      ['p', 'I stopped the sertraline a few days ago. It made me feel flat, like nothing mattered.', 'med'],
-      ['a', 'Thank you for telling me. Have you been out walking with Ana?'],
-      ['p', 'Not this week. I didn’t have the energy.', 'walk'],
-      ['a', 'How has your sleep been?'],
-      ['p', 'Mostly fine. A couple of early mornings.', 'sleep']
-    ]
-  },
-  'delgado:2026-08-10': {
-    time: '19:42', min: 4, face: 0.86, est: 23,
-    topics: [
-      { icon: 'moon', text: 'Waking at 4 am most nights', isNew: true, quote: 'I just lie there going over things', at: 'sleep' },
-      { icon: 'briefcase', text: 'Missed two days of work last week', isNew: true, quote: 'I couldn’t face it', at: 'work' },
-      { icon: 'pill-bottle', text: 'Still off sertraline; plans to raise it at Thursday’s visit', quote: 'I’ll bring it up on Thursday', at: 'med' },
-      { icon: 'footprints', text: 'No morning walks for three weeks' }
-    ],
-    symptoms: ['Sleep', 'Energy', 'Interest'],
-    lines: [
-      ['a', 'Last time, you said the mornings were hard. How has this week been?'],
-      ['p', 'Worse, honestly. I’m waking at four most nights, and I just lie there going over things.', 'sleep'],
-      ['a', 'That sounds exhausting. How has work been?'],
-      ['p', 'I missed Tuesday and Wednesday. I couldn’t face it.', 'work'],
-      ['a', 'Have you been able to talk to anyone about stopping the medication?'],
-      ['p', 'Not yet. I’ll bring it up on Thursday.', 'med']
-    ]
-  },
-  'osei:2026-08-11': {
-    time: '21:15', min: 6, face: 0.92, est: 22,
-    safety: { kind: 'reviewed', level: 'moderate risk', at: [79, '09:40'], detail: 'passive thoughts of death; no plan or intent mentioned.', quote: 'some nights I think it would be easier not to wake up', passage: 'risk' },
-    topics: [
-      { icon: 'briefcase', text: 'Layoffs announced at work on Monday', isNew: true, life: true, quote: 'I keep waiting for the email', at: 'work' },
-      { icon: 'moon', text: 'Up at 4 am most nights, thinking about work', at: 'sleep' },
-      { icon: 'users', text: 'Talks with a sister most evenings', quote: 'she keeps me going', at: 'sister' }
-    ],
-    symptoms: ['Mood', 'Sleep', 'Self‑worth'],
-    sensing: { sleep: 5.6, steps: 5.9, contact: 9 },
-    lines: [
-      ['a', 'How have the nights been since we last talked?'],
-      ['p', 'Bad. I’m up at four most nights, just thinking about work.', 'sleep'],
-      ['a', 'What’s been happening at work?'],
-      ['p', 'They announced layoffs on Monday. I keep waiting for the email.', 'work'],
-      ['a', 'That’s a lot to carry. What goes through your mind at four in the morning?'],
-      ['p', 'Mostly that. And some nights I think it would be easier not to wake up. Not that I’d do anything.', 'risk'],
-      ['a', 'Thank you for telling me. Is there someone you can talk to when it gets like that?'],
-      ['p', 'My sister. We talk most evenings. She keeps me going.', 'sister'],
-      ['a', 'I’m glad you have her. I’m going to show you some numbers you can call at any time, day or night.']
-    ]
-  },
-  'fernandez:2026-08-11': {
-    time: '07:10', min: 4, face: 0.81, est: 17, lang: 'Spanish',
-    topics: [
-      { icon: 'pill-bottle', text: 'Unsure the higher dose is helping', quote: 'no sé si me está ayudando', tr: 'I don’t know if it’s helping me', at: 'med' },
-      { icon: 'moon', text: 'Sleeping badly before morning shifts', at: 'sleep' },
-      { icon: 'users', text: 'A daughter’s birthday on Saturday was a good day', quote: 'fue un buen día', tr: 'it was a good day', at: 'family' }
-    ],
-    symptoms: ['Sleep', 'Concentration'],
-    sensing: { sleep: 6.0, steps: 6.4, contact: 8 },
-    lines: [
-      ['a', '¿Cómo te has sentido con la dosis nueva?', null, 'How have you been feeling on the new dose?'],
-      ['p', 'No sé si me está ayudando. Sigo igual, o peor.', 'med', 'I don’t know if it’s helping me. I’m the same, or worse.'],
-      ['a', '¿Y cómo has dormido?', null, 'And how have you been sleeping?'],
-      ['p', 'Mal, sobre todo antes de los turnos de mañana.', 'sleep', 'Badly, especially before morning shifts.'],
-      ['a', '¿Pasó algo bueno esta semana?', null, 'Did anything good happen this week?'],
-      ['p', 'El cumpleaños de mi hija, el sábado. Fue un buen día.', 'family', 'My daughter’s birthday, on Saturday. It was a good day.']
-    ]
-  },
-  'fernandez:2026-08-12': { time: '12:20', min: 5, face: 0.88, est: 18, lang: 'Spanish', safety: { kind: 'pending' } },
-  'whitfield:2026-08-10': {
-    time: '08:30', min: 4, face: 0.4, est: 26,
-    topics: [
-      { icon: 'users', text: 'Separated in July; moved into a new apartment on Saturday', isNew: true, life: true, quote: 'the place is so quiet', at: 'move' },
-      { icon: 'dumbbell', text: 'Hasn’t been to the gym since the move', at: 'gym' },
-      { icon: 'moon', text: 'Sleeping late; hard to get up for work', at: 'sleep' }
-    ],
-    symptoms: ['Mood', 'Interest', 'Self‑worth'],
-    sensing: { sleep: 8.4, steps: 3.4, contact: 3 },
-    lines: [
-      ['a', 'How has the week been?'],
-      ['p', 'I moved into the new apartment on Saturday. We separated in July. The place is so quiet.', 'move'],
-      ['a', 'That’s a big change. Have you kept up with the gym?'],
-      ['p', 'No. Not since the move.', 'gym'],
-      ['a', 'How have you been sleeping?'],
-      ['p', 'Late. It’s hard to get up for work.', 'sleep']
-    ]
-  },
-  'haddad:2026-08-11': {
-    time: '18:50', min: 5, face: 0.9, est: 17,
-    topics: [
-      { icon: 'briefcase', text: 'Got through four days at work', quote: 'Friday was a struggle', at: 'work' },
-      { icon: 'moon', text: 'Sleep about the same', at: 'sleep' }
-    ],
-    symptoms: [],
-    lines: [
-      ['a', 'How did the week go at work?'],
-      ['p', 'I got through four days. Friday was a struggle.', 'work'],
-      ['a', 'And how has your sleep been?'],
-      ['p', 'About the same. Not great, not worse.', 'sleep']
-    ]
-  },
-  'nguyen:2026-08-06': {
-    time: '22:05', min: 1, face: 0.7, est: null, short: true,
-    topics: [{ icon: 'message-square', text: 'Ended after a minute', quote: 'Not now, sorry. Bad time.', at: 'end' }],
-    lines: [
-      ['a', 'Hi Thanh. How are you doing today?'],
-      ['p', 'Not now, sorry. Bad time.', 'end'],
-      ['a', 'That’s fine. We can talk next time.']
-    ]
-  }
-};
+const CHECKIN_NOTES = MOCK.checkins;
 const I9_WORDS = ['not at all', 'several days', 'more than half the days', 'nearly every day'];
 
 // The patient handout's wording. It prints in the patient's language, the one they chose for check-ins. The clinician
@@ -2144,7 +1863,7 @@ class Component extends DCLogic {
       const [cn, cd] = p.checkins.split('/').map(Number);
       // Trend status from the off-track rules; a safety flag outranks it in the caseload
       const ot = offTrack(p, cn, cd);
-      const trend = ot.kind || (ot.source === 'PHQ-9' || !ot.enough ? 'nodata' : 'stable');
+      const trend = AuroraRules.trendOf(ot);
       const status = p.safety ? 'safety' : trend;
       const st = STATUS[status];
       const autoFlag = !p.flag && ot.kind === 'notimp';
@@ -2161,7 +1880,7 @@ class Component extends DCLogic {
         deltaCls: !marked ? 'muted' : d > 0 ? 'up' : 'down',
         ciCls: cn / cd < 0.7 ? 'low' : 'muted', ciText: `${cn} of ${cd}`,
         visitCls: p.visitRank === NOT_SCHEDULED ? 'muted' : '',
-        flagCls: p.status === 'safety' ? 'flag-safety' : '',
+        flagCls: status === 'safety' ? 'flag-safety' : '',
         flagNote: autoFlag ? (ot.branch === 'early' ? 'early in care' : `${Math.round(ot.months)} months in care`) : tm(p.flagNote),
         flagIconEl: icon(autoFlag ? (ot.source === 'PHQ-9' ? 'clipboard-list' : null) : p.flagIcon),
         visitText: tm(p.visit),
@@ -2182,7 +1901,7 @@ class Component extends DCLogic {
     const dayHead = (key) => {
       if (!key) return { title: 'Not scheduled', rel: '' };
       const [wd, mon, dd] = key.replace(',', '').split(' ');
-      const diff = Math.round((new Date(2026, MONTHS.indexOf(mon), Number(dd)) - TODAY) / 864e5);
+      const diff = Math.round((new Date(TODAY.getFullYear(), MONTHS.indexOf(mon), Number(dd)) - TODAY) / 864e5);
       return { title: `${DAY_FULL[wd]}, ${MONTHS_FULL[MONTHS.indexOf(mon)]} ${dd}`, rel: diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : '' };
     };
     const statusGroup = (k, rows) => ({ isStatus: true, cls: STATUS[k].cls, title: STATUS[k].label, shape: STATUS[k].shape, shape2: STATUS[k].shape2 || 'M0 0', rows });
@@ -2464,7 +2183,7 @@ class Component extends DCLogic {
     const hd = s.hoverDay != null && s.hoverDay >= d0 && s.hoverDay <= dLast ? s.hoverDay : null;
     const hv = { show: false, aria: '' };
     if (hd != null) {
-      const date = new Date(2026, 4, 25 + hd);
+      const date = dayDate(hd);
       const title = `${DOW[date.getDay()]}, ${MONTHS[date.getMonth()]} ${date.getDate()}`;
       const i0 = Math.floor(hd / 7), i1 = Math.min(last, i0 + 1), t = hd / 7 - i0;
       const a0 = est.length ? est[i0] : null, a1 = est.length ? est[i1] : null;
@@ -2632,7 +2351,7 @@ class Component extends DCLogic {
     // A positive item 9 the same day always shows, whatever else the block holds
     const i9Also = i9V > 0 ? [{ text: `PHQ-9 item 9 the same day: ${i9V}, ${I9_WORDS[i9V]}. The study team doesn’t review item 9 answers.`, cls: '' }] : [];
     // A review is due one business day after the flag
-    const dueDay = (() => { let d = cDay + 1; while ([0, 6].includes(new Date(2026, 4, 25 + d).getDay())) d++; return d; })();
+    const dueDay = (() => { let d = cDay + 1; while ([0, 6].includes(dayDate(d).getDay())) d++; return d; })();
     const quiet = (...texts) => ({ cls: 'ci-safety quiet', hasHead: false, meta: '', lines: texts.filter(Boolean).map((text) => ({ text, cls: '' })), hasQuote: false, after: [], hasSteps: false });
     const minutes = `${cn.min} minute${cn.min === 1 ? '' : 's'}`;
     const sf = sv && sv.kind === 'reviewed' ? {
@@ -2662,7 +2381,7 @@ class Component extends DCLogic {
     // A single day against "usual" invites over-reading.
     const usualOf = (key) => { const v = DRV[key].filter((x, i) => i >= x0 && x != null).slice(0, 4); return v.reduce((a, x) => a + x, 0) / v.length; };
     const wkVal = (key) => (cn.sensing && cn.sensing[key] != null ? cn.sensing[key] : DRV[key][cWeek]);
-    const longDate = (d) => { const dt = new Date(2026, 4, 25 + d); return `${DAY_FULL[DOW[dt.getDay()]]}, ${MONTHS_FULL[dt.getMonth()]} ${dt.getDate()}`; };
+    const longDate = (d) => { const dt = dayDate(d); return `${DAY_FULL[DOW[dt.getDay()]]}, ${MONTHS_FULL[dt.getMonth()]} ${dt.getDate()}`; };
     const ci = {
       title: `Check-in on ${longDate(cDay)}`,
       crumb: `Check-in, ${shortDate(cDay)}`,

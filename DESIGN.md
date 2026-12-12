@@ -460,6 +460,8 @@ The striped "Review controls" strip is scaffolding for reviewers. Its colors are
 - the theoretical model (`Theoretical model/AURORA_theoretical_model_v2.pdf` and the foundations doc);
 - the off-track rules in `Study design/Measurement/AURORA_additional_data_collection.md` §5–6.
 
+The rules as the page runs them are in `status-rules.js`, with tests in `tests/status-rules.test.js`.
+
 v2 stays as built, so the working group can compare the two. Where v3 differs from v2, these rules apply to it.
 
 **Trend statuses.** There are five, still triple-encoded. A safety flag outranks the trend in the caseload, and the patient page shows both.
