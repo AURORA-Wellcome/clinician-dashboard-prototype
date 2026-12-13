@@ -1,0 +1,32 @@
+@media print{
+  /* The patient page prints as the one-page session brief; the print type sizes are in tokens.css */
+  .no-print{display:none!important}
+  .print-only{display:revert}
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .pt-page{padding-top:8px} /* the patient page keeps its 8 px above the sections */
+  .stat{padding:8px 12px}
+  .stat-value{margin-top:2px}
+  .h2{margin:14px 0 6px}
+  .change{padding:6px 12px}
+  .chart-wrap{padding:6px 8px}
+  .key{margin-top:2px}
+  .foot{margin-top:8px}
+  .handout{border:0;padding:0;max-width:none}
+  .ho-head{margin:0 0 14px;padding:16px 0 14px}
+  .ho-art{margin:-16px 0 -8px 0}
+  .ho-sec{break-inside:avoid}
+  .stats,.changes,.chart-wrap{break-inside:avoid}
+  .band-inner,.ci-band .band-inner{max-width:none;padding:0}
+  .pt-band{border:0}
+  /* Chart labels about 9 pt; the handout in clear print (14 pt) */
+  .chart text{font-size:15px}
+  .chart-box{--chart-fs:15}
+  .handout .h1{font-size:20pt;line-height:26pt}
+  .handout .h2{font-size:15pt;line-height:20pt}
+  .handout .sub{font-size:12pt;line-height:16pt}
+  .handout p,.handout li,.ho-foot{font-size:14pt;line-height:1.45}
+  .handout p{max-width:34em}
+  .handout .ho-chart text{font-size:13px}
+  @page{margin:12mm}
+}

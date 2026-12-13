@@ -1,0 +1,63 @@
+/* Patient handout: a page to go through with the patient, then print in clear print (14 pt). Plain words, and nothing
+   that identifies the patient unless the clinician adds a first name when printing. The brand's blue-violet, not
+   status colors: nothing on it should read as a judgment. */
+.ho-prep{max-width:760px;margin:0 auto 20px;padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.ho-prep .h2{margin:0 0 12px}
+.ho-field{display:block;margin:0 0 4px;font-weight:600}
+.ho-field > span{display:block;margin-bottom:4px}
+.ho-check{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+.ho-check input{margin:0}
+.ho-langs{min-width:0;margin:0;padding:0;border:0}
+.ho-langs legend{margin:0 0 4px;padding:0;font-weight:600}
+.ho-langs .ho-check{display:inline-flex;margin-right:24px}
+.ho-prep .muted{margin:4px 0 14px}
+.ho-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ho-trans{max-width:760px;margin:0 auto 12px}
+/* Editing the handout's AI-written lines in place, on screen only; the printout uses their text */
+.handout .ho-edit{display:block;box-sizing:border-box;width:calc(100% + 14px);margin:-5px -7px;padding:4px 6px;font:inherit;font-size:var(--fs-lg);line-height:1.5;color:inherit;background:var(--surface);border:1px dashed var(--accent);border-radius:var(--r);resize:vertical;field-sizing:content}
+.handout .ho-edit-p{margin:1em -7px}
+.handout{max-width:760px;margin:0 auto;padding:0 48px 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.handout p,.handout li{font-size:var(--fs-lg);line-height:1.5}
+.handout p{margin:0 0 10px}
+.ho-head{position:relative;margin:0 -48px 18px;padding:26px 48px 20px}
+/* The art is a strip at the top right, beside the brand: it bleeds to the header's top and right edges and stops above
+   the title, so no text sits on it. Level curtains, as in the greeting band */
+.ho-top{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:32px;margin-bottom:12px}
+.ho-art{position:relative;margin:-26px -48px -8px 0}
+.ho-art svg{position:absolute;top:0;right:0;width:min(100%,28rem);height:100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 8rem);mask-image:linear-gradient(to right,transparent,#000 8rem)}
+.ho-brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.04em}
+.ho-sec{margin-top:24px}
+.ho-sec .h2{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ho-sec .h2 .ic,.ho-goal .ic{flex:none;color:#5560D2}
+.ho-sec ul{margin:0 0 6px;padding:0;list-style:none}
+.ho-sec li{margin:4px 0}
+/* Bullets drawn as text: Chrome prints its own list markers as slivers */
+.ho-sec ul:not(.ho-goals) > li{position:relative;padding-left:1.1em}
+.ho-sec ul:not(.ho-goals) > li::before{content:"•";position:absolute;left:.15em;color:#5560D2;font-weight:700}
+.ho-well{padding:14px 18px;background:#F3F3FC;border-radius:var(--r);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ho-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:0!important;list-style:none}
+.ho-goal{display:flex;gap:10px;align-items:flex-start;margin:0!important;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r)}
+.ho-goal .ic{margin-top:3px}
+.ho-goal-text{font-style:italic}
+.ho-chart{display:block;width:100%;height:auto;max-height:180px}
+.ho-chart .grid{stroke:var(--line);stroke-width:1}
+.ho-chart .ln{fill:none;stroke:#5560D2;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ho-chart .pt{fill:#5560D2;stroke:#fff;stroke-width:1.5}
+.ho-chart .ln-ai{fill:none;stroke:var(--ai);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ho-legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 0;font-size:var(--fs-sm);color:var(--muted)}
+.ho-legend .lg-item{display:inline-flex;align-items:center;gap:8px}
+.ho-legend .lg-ai{display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--ai)}
+.ho-legend .lg-phq{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5560D2}
+.ho-chart .sv{font-size:14px;font-weight:600;fill:var(--ink)}
+/* The simple handout (review option): the chart with scores, then things to talk about */
+.ho-simple{display:grid;grid-template-columns:1fr;gap:20px}
+.ho-simple .ho-sec{margin-top:0}
+.ho-chart.ho-scores{max-height:none}
+.ho-chart.ho-scores text{font-size:15px}
+.ho-scores .sv{font-size:17px;font-weight:600;fill:var(--ink)}
+.ho-scores .bh{font-weight:600}
+.ho-chart text{font-size:14px;fill:var(--muted)}
+.ho-line{height:1.9em;margin-bottom:6px;border-bottom:1.5px solid var(--line-strong)}
+.ho-help{padding:14px 18px;border:1.5px solid #B9BCEB;border-radius:var(--r)}
+.ho-help p{margin:0 0 4px}
+.ho-foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}

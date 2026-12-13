@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Builds mock-data.js from data/mock-data.json, then stamps each page's references to the site's scripts with a hash of the script, as ./bear.js?v=3f9a2c71d0, so a browser
-fetches a script that has changed at once, rather than keeping its cached copy for up to 10 minutes, as GitHub Pages lets
-it (Cache-Control: max-age=600), and so a page and its scripts always match.
+"""Builds mock-data.js from data/mock-data.json, then stamps each page's references to the site's scripts and stylesheets
+with a hash of the file, as ./bear.js?v=3f9a2c71d0 or ./css/base.css?v=8d1e04b2a7, so a browser fetches a file that has
+changed at once, rather than keeping its cached copy for up to 10 minutes, as GitHub Pages lets it
+(Cache-Control: max-age=600), and so a page and its scripts and stylesheets always match.
 
 mock-data.js carries the mockup's data to the pages, which can't fetch the JSON when opened from disk. It is the JSON
 as it stands, after `window.AURORA_MOCK = `, so the two always say the same.
 
-After changing a script or the mock data:   python3 tools/stamp.py   (then commit what it changed with your change)
+After changing a script, a stylesheet or the mock data:   python3 tools/stamp.py   (then commit what it changed with your change)
 To check without changing:                  python3 tools/stamp.py --check   (exit 1 if a stamp is out of date)
 For the pre-commit hook:                    python3 tools/stamp.py --staged  (the same check on what is staged)
 """
@@ -23,11 +24,14 @@ MOCK_HEAD = ('// GENERATED from data/mock-data.json by tools/stamp.py: do not ed
              'window.AURORA_MOCK = ')
 
 
-def scripts(staged):
-    """The site's scripts, every .js file at its root, so a new one is stamped too: on disk, or as staged"""
+def stamped_files(staged):
+    """The files pages reference with a stamp, so a new one is stamped too: every .js file at the site's root and every
+    stylesheet in css/, on disk or as staged"""
+    def wanted(p):
+        return (p.endswith('.js') and '/' not in p) or (p.startswith('css/') and p.endswith('.css') and p.count('/') == 1)
     if staged:
-        return sorted(p for p in git('ls-files', '-z', '--', '*.js').decode().split('\0') if p and '/' not in p)
-    return sorted(p.name for p in ROOT.glob('*.js'))
+        return sorted(p for p in git('ls-files', '-z', '--', '*.js', 'css/*.css').decode().split('\0') if p and wanted(p))
+    return sorted([p.name for p in ROOT.glob('*.js')] + [f'css/{p.name}' for p in ROOT.glob('css/*.css')])
 
 
 def reference(names):
@@ -54,7 +58,7 @@ def leads_to_root(page, prefix):
 
 
 def stamped(page, text, versions):
-    """The page's text with each reference to one of the root's scripts carrying that script's stamp"""
+    """The page's text with each reference to one of the stamped files carrying that file's stamp"""
     def fix(m):
         prefix, name = m.group(1), m.group(2)
         return f'{prefix}{name}?v={versions[name]}' if leads_to_root(page, prefix) else m.group(0)
@@ -92,7 +96,7 @@ def main():
     if mode and mock_stale:
         print(f'{MOCK_JS} is out of date with {MOCK_JSON}.', file=sys.stderr)
     pages = [p for p in git('ls-files', '-z', '*.html').decode().split('\0') if p]
-    versions = {s: hashlib.sha256(contents(s, staged)).hexdigest()[:10] for s in scripts(staged)}
+    versions = {s: hashlib.sha256(contents(s, staged)).hexdigest()[:10] for s in stamped_files(staged)}
     stale = []
     for page in pages:
         # (Bytes in and out, so line endings and everything else stay exactly as they were)
@@ -105,7 +109,7 @@ def main():
             (ROOT / page).write_bytes(new.encode('utf-8'))
     if mode and (stale or mock_stale):
         if stale:
-            print('Script stamps out of date in: ' + ', '.join(stale), file=sys.stderr)
+            print('Stamps out of date in: ' + ', '.join(stale), file=sys.stderr)
         print('Run python3 tools/stamp.py and stage what it changes.', file=sys.stderr)
         return 1
     if not mode:

@@ -1,0 +1,109 @@
+/* Base: page defaults, links, ⓘ tips, the top bar, buttons, page layout and type, status markers, icons and form
+   controls */
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:var(--fs-md);line-height:var(--lh-md);-webkit-font-smoothing:antialiased}
+.app{font-size:var(--fs-md);line-height:var(--lh-md)}
+a{color:var(--accent);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.ai{color:var(--muted);font-weight:400}
+/* ⓘ info tips (DESIGN.md, Components): open at once on hover or keyboard focus; a click or tap keeps one open */
+.tt-wrap{position:relative;display:inline-block}
+.info{display:inline-grid;place-items:center;min-width:24px;min-height:24px;margin:-4px -3px;padding:0;border:0;border-radius:50%;background:transparent;font:inherit;font-weight:400;line-height:1;color:var(--muted);cursor:help}
+.info:hover,.info.pinned{color:var(--ink)}
+.info:focus{outline:none}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tt{display:none;position:absolute;left:50%;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(22rem,calc(100vw - 24px));padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12);color:var(--ink);font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;letter-spacing:0;text-align:left;text-transform:none;white-space:normal;transform:translateX(calc(-50% + var(--tt-dx,0px)))}
+.tt.open{display:block}
+/* Bridges the gap under the icon, so the pointer can move onto the tip */
+.tt::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px}
+.tt-line{display:block}
+.tt-line + .tt-line{margin-top:6px}
+.tt-head{font-weight:600}
+.tt-line + .tt-head{margin-top:12px}
+.tt-note{color:var(--muted)}
+.tt-wrap.dots-wrap{display:block;width:max-content}
+.nowrap{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;gap:24px;height:56px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line)}
+/* Brand mark: two aurora ribbons in the blue-violet of the greeting band; cool hues only, since warm hues and greens mean status */
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-lg);font-weight:600;letter-spacing:.04em}
+.brand .logo{display:block;flex:none;width:24px;height:24px}
+/* The tagline, shown on pointing at the brand. Branding, not information, so pointing is enough (DESIGN.md, Brand mark) */
+.brand{position:relative}
+.brand-tag{position:absolute;top:calc(100% + 12px);left:0;z-index:30;display:none;white-space:nowrap;padding:8px 12px;font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:400;letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.brand:hover .brand-tag{display:block}
+.crumbs{display:flex;align-items:center;gap:8px}
+/* Pages above this one are links in accent, like every other link; buttons, so Tab reaches them */
+.crumbs .crumb{margin:0 -6px;padding:4px 6px;font:inherit;color:var(--accent);background:transparent;border:0;border-radius:var(--r);cursor:pointer}
+.crumbs .crumb:hover{background:var(--hover);text-decoration:underline}
+.crumbs .crumb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.crumbs .cur{color:var(--ink);font-weight:600}
+.crumbs .sep{color:var(--muted)}
+/* Click-only links are buttons that look like links, so Tab reaches them too */
+.linkbtn{padding:0;font:inherit;color:var(--accent);background:none;border:0;cursor:pointer}
+.linkbtn:hover{text-decoration:underline}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+/* The clinician's name opens Your settings in one click, with that page's icon */
+.who-wrap{position:relative;margin-left:auto}
+.who{font:inherit;color:var(--muted);background:transparent;border:0;border-radius:var(--r);padding:6px 8px;cursor:pointer}
+.who:hover{background:var(--hover)}
+.who:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.who .ic{color:inherit;margin-right:6px}
+/* Phones: the top bar wraps to two rows, the brand and account, then the breadcrumb. The breadcrumb drops the current
+   page when a title says it (not on the Patients page, whose title is for screen readers only) */
+@media screen and (max-width:32rem){
+  .topbar{flex-wrap:wrap;height:auto;column-gap:16px;row-gap:4px;padding:10px 16px}
+  .crumbs{order:3;flex-basis:100%;flex-wrap:wrap}
+  .crumbs .sep + .cur,.crumbs .sep:has(+ .cur){display:none}
+}
+
+/* Buttons */
+.btn{font:inherit;font-weight:600;padding:6px 12px;border:0;border-radius:var(--r);background:transparent;color:var(--accent);cursor:pointer}
+.btn .ic{color:inherit;margin-right:6px}
+.btn:hover{background:var(--hover)}
+/* The primary button: two classes, so it outranks .btn */
+.btn.btn-primary{padding:10px 20px;color:#fff;background:var(--accent)}
+.btn.btn-primary:hover{background:#005F94}
+.btn.btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{color:var(--muted);background:transparent;cursor:default}
+
+/* Page layout and type */
+.page{max-width:70rem;margin:0 auto;padding:32px 24px 48px}
+.h1{margin:0;font-size:var(--fs-xl);line-height:var(--lh-xl);font-weight:600}
+.sub{margin-top:4px;color:var(--muted)}
+.h2{margin:40px 0 12px;font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:600}
+.h2 .muted{font-size:var(--fs-md);font-weight:400;margin-left:8px}
+.foot{margin:16px 0 0;color:var(--muted);font-size:var(--fs-md);line-height:var(--lh-md)}
+/* Footers span the content width in blocks side by side, so lines stay short; one under the other in narrow windows */
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));column-gap:32px;row-gap:4px}
+.foot > span{display:block;max-width:70ch}
+
+/* Status: shape + color + word. Base hues for shapes, -text hues for words. */
+.mk{width:10px;height:10px;flex:none;margin-right:8px;vertical-align:-1px}
+.st-safety{color:var(--safety)}.st-safety .mk,.mk.st-safety{color:var(--safety)}
+.st-worse{color:var(--worse-text)}.st-worse .mk,.mk.st-worse{color:var(--worse)}
+.st-stable{color:var(--stable-text)}.st-stable .mk,.mk.st-stable{color:var(--stable)}
+.st-notimp{color:var(--worse-text)}.st-notimp .mk,.mk.st-notimp{color:var(--worse)}
+.st-nodata{color:var(--nodata-text)}.st-nodata .mk,.mk.st-nodata{color:var(--nodata)}
+.status{display:inline-flex;align-items:center;font-weight:600}
+.flag-safety{color:var(--safety);font-weight:600}
+.up{color:var(--worse-text);font-weight:600}
+.down{color:var(--stable-text);font-weight:600}
+.low{font-weight:600}
+
+/* Icons: say what kind of signal or goal it is; never urgency. Muted, one per item, always beside text. */
+.ic{display:inline-block;flex:none;color:var(--muted);vertical-align:-3px;margin-right:8px}
+
+/* Form controls */
+.ho-input{box-sizing:border-box;width:min(18rem,100%);font:inherit;font-weight:400;padding:6px 10px;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r)}
+.set-field{display:grid;gap:4px;margin:12px 0;font-weight:600}
+.set-field > span .muted{font-weight:400}
+.set-input{width:min(40rem,100%);font-weight:400;line-height:1.5}
+textarea.set-input{resize:vertical}
+.set-opt{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.set-opt input{margin:0}
+/* Shown only in print (print.css) */
+.print-only{display:none}

@@ -1,0 +1,74 @@
+/* Check-in page (draft): one check-in in detail */
+.ci-band{background:var(--surface);border-bottom:1px solid var(--line)}
+.ci-band .band-inner{padding:24px 24px}
+.ci-title{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.ci-nav{display:flex;gap:4px;flex:none;margin-top:4px}
+/* Facts on one line, separated by space rather than middle dots; screen readers hear a comma between them */
+.facts{display:flex;flex-wrap:wrap;column-gap:24px;margin:8px 0 0}
+.facts > *{white-space:nowrap}
+/* The top of the check-in page: safety on the left in every state, the estimates on the right, on the same columns as
+   the sections below, so the estimates stay in place from one check-in to the next */
+.ci-top{display:grid;grid-template-columns:minmax(0,1fr) 21rem;column-gap:24px;align-items:start;margin-top:24px}
+.ci-safety{padding:16px 20px;border-radius:var(--r)}
+.ci-safety.flagged{background:var(--safety-tint);box-shadow:inset 3px 0 0 var(--safety)}
+.ci-safety.pending{background:var(--tint)}
+.ci-safety.quiet{padding:0;color:var(--muted)}
+.ci-safety p{margin:8px 0 0;max-width:70ch}
+.ci-safety.quiet p:first-child{margin-top:0}
+.ci-safety .ci-safety-meta{margin-top:4px;color:var(--muted)}
+.ci-safety-head{display:flex;align-items:center;flex-wrap:wrap;font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:600}
+.ci-safety-head .muted{margin-left:12px;font-size:var(--fs-md);font-weight:400}
+.ci-steps{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.ci-steps-head{font-weight:600}
+.ci-steps ul{margin:8px 0 0;padding-left:24px;max-width:70ch}
+.ci-steps li{margin:4px 0}
+/* The estimates as a small table: the label with its source, muted; the value a size up; its uncertainty, muted.
+   All four values are the same size, so a single reading never outranks the trend. Beside a safety panel the table
+   starts level with the panel's heading. */
+.ci-est{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:baseline;margin:0}
+.ci-top.beside-panel .ci-est{padding-top:16px}
+.ci-est dt{color:var(--muted)}
+.ci-est dd{margin:0}
+.ci-est .v{font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.ci-est .v.none{grid-column:span 2;font-size:var(--fs-md);line-height:var(--lh-md);font-weight:400;color:var(--muted);text-align:left}
+.ci-est .u{color:var(--muted);font-variant-numeric:tabular-nums}
+.ci-est-note{margin:8px 0 0;color:var(--muted)}
+.ci-page{padding-top:8px}
+.ci-sections{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-areas:"came side" "tx side";column-gap:24px;align-items:start}
+.ci-came{grid-area:came}.ci-side{grid-area:side}.ci-transcript{grid-area:tx}
+/* The patient's words at body size in ink, under the AI's one-line summary */
+.ci-sub{font-size:var(--fs-md);line-height:var(--lh-md);color:var(--ink)}
+.ci-trq{display:block;color:var(--muted)}
+.ci-mark{margin-left:8px;font-size:var(--fs-sm);font-weight:600;color:var(--muted);white-space:nowrap}
+/* A link after its text, set off by space */
+.ci-link{margin-left:12px;white-space:nowrap}
+.change.hl{background:var(--tint)}
+.ci-side-card{padding:12px 20px 16px;background:var(--tint);border-radius:var(--r)}
+.ci-side h3{margin:16px 0 2px;font-size:var(--fs-md);line-height:var(--lh-md);font-weight:600}
+.ci-side h3:first-child{margin-top:0}
+/* Phone sensing as aligned columns: measure, that week, usual (each row a subgrid, so the list keeps its semantics) */
+.ci-side ul{display:grid;grid-template-columns:5.5rem max-content minmax(0,1fr);column-gap:12px;row-gap:2px;margin:0;padding:0;list-style:none}
+.ci-side li{display:grid;grid-column:1 / -1;grid-template-columns:subgrid;align-items:baseline}
+.ci-side li .k{color:var(--muted)}
+.ci-side li .v{font-weight:600;font-variant-numeric:tabular-nums}
+.ci-side p{margin:0}
+.ci-side-link{margin-top:6px}
+.ci-tx-note{margin-left:8px;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.ci-tx{margin-top:8px;padding:8px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.ci-line{display:grid;grid-template-columns:7rem minmax(0,70ch);column-gap:16px;margin:0;padding:8px 0}
+.ci-line + .ci-line{border-top:1px solid var(--line)}
+.ci-line.hl{margin:0 -12px;padding:8px 12px;background:var(--tint);border-radius:var(--r)}
+.ci-who{color:var(--muted);font-weight:600}
+.ci-flagged{display:flex;align-items:center}
+.ci-tr{display:block;margin-top:2px;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+
+/* Phones: Previous lines up with the text, not its button padding */
+@media screen and (max-width:32rem){.ci-nav{margin-left:-12px}}
+/* Narrow windows and 200% zoom (WCAG 1.4.4): one column */
+@media screen and (max-width:60rem){
+  .ci-sections{display:flex;flex-direction:column;align-items:stretch}
+  .ci-top{grid-template-columns:minmax(0,1fr);row-gap:16px}
+  .ci-top.beside-panel .ci-est{padding-top:0}
+  .ci-title{flex-direction:column;gap:8px}
+  .ci-line{grid-template-columns:minmax(0,1fr);row-gap:2px}
+}

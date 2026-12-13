@@ -101,7 +101,7 @@ Interface words are labels, headers, notes and buttons, not patient data.
 
 ## Tokens
 
-Use these and nothing else. Any new value has to be added here first.
+Use these and nothing else. Any new value has to be added here first. In the mockup they are the custom properties in `css/tokens.css`, and `npm test` checks that the two agree.
 
 **Type.** Typeface: **Source Sans 3**, with a system-ui fallback. It has an open license and tabular figures. Self-host it in production.
 

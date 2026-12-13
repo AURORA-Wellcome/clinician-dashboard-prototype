@@ -1,0 +1,30 @@
+/* Dialogs: Model Facts, PHQ-9 answers by question, and Record what you did */
+/* Model Facts */
+.modal-bg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(31,42,51,.45)}
+/* A dialog taller than the window scrolls inside it, so its buttons stay reachable */
+.modal{box-sizing:border-box;width:min(560px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;padding:24px;background:var(--surface);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.modal h3{margin:0;font-size:var(--fs-lg);line-height:var(--lh-lg)}
+/* Its own class: the header's .facts lays its children out in one unbroken row */
+.mf{margin:8px 0 0}
+.mf dt{margin-top:12px;font-weight:600}
+/* PHQ-9 answers by question: a dialog like Model Facts, opened from the PHQ-9 tile */
+.pi-sub{margin:4px 0 12px;color:var(--muted)}
+.pi-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pi-table th{padding:6px 12px 6px 0;font-size:var(--fs-sm);font-weight:600;text-align:left;white-space:nowrap;color:var(--muted);border-bottom:1px solid var(--line)}
+.pi-table td{padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.pi-table .pi-v{white-space:nowrap}
+.pi-table .pi-p{padding-right:0;text-align:right;color:var(--muted)}
+.pi-n{font-weight:600}
+.pi-flag{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--safety)}
+.pi-total{margin:12px 0 0}
+.mf dd{margin:2px 0 0}
+.modal .actions{justify-content:flex-end;margin-top:20px}
+/* Record what you did about a safety flag (draft) */
+.rec-acts{margin:12px 0 0;padding:0;border:0}
+.rec-legend{margin-bottom:4px;padding:0;font-weight:600}
+.rec-acts .set-opt{padding:3px 0}
+/* Other's text box, lined up with the boxes' labels (a 13 px box and .set-opt's 8 px gap), as wide as the date's */
+.rec-acts .rec-other{display:block;width:min(18rem,calc(100% - 21px));margin:2px 0 4px 21px}
+.rec-note{margin:12px 0}
+.ci-rec{margin-top:12px}
+.ci-safety .ci-rec p{margin:0 0 4px}
