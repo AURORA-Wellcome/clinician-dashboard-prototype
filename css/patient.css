@@ -1,0 +1,164 @@
+/* Patient page: the summary band and its tiles, what changed, goals, notes, the trend chart and its hover readout, and
+   the drivers panel */
+.pt-title{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pt-who{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#E4EBF4;color:#3D4B57;font-size:var(--fs-md);font-weight:600;letter-spacing:.02em}
+.actions{display:flex;gap:4px}
+/* Alerts about one patient (patient page): a popover under its button, like the ⓘ tips */
+.alert-wrap{position:relative}
+.alert-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:41;width:min(24rem,calc(100vw - 32px));padding:12px 16px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);font-weight:400}
+.alert-head{margin-bottom:6px;font-weight:600}
+.alert-pop .set-opt{color:var(--ink)}
+.alert-note{margin:10px 0;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.stat{padding:16px 20px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.stat-label{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:600;color:var(--muted)}
+.stat-value{display:flex;align-items:baseline;margin-top:8px;font-size:var(--fs-lg);line-height:var(--lh-xl);font-weight:600}
+.stat-value.hero{font-size:var(--fs-xl)}
+.stat-value .mk{align-self:center}
+.unc{font-size:var(--fs-md);font-weight:400;color:var(--muted);margin-left:8px}
+.stat-note{margin-top:2px;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.safety-note{font-size:var(--fs-md);line-height:var(--lh-md)}
+.callout{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--worse);background:var(--surface)}
+.changes{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.change{display:grid;grid-template-columns:20px 1fr;column-gap:12px;padding:12px 20px;border-top:1px solid var(--line)}
+.change:first-child{border-top:0}
+.change-title{grid-column:2;font-weight:600}
+.change-src{grid-column:2;margin-top:2px;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.change > .ic{grid-row:1 / span 2;margin:2px 0 0}
+.empty{margin:0;color:var(--muted)}
+.goals{margin:0;padding:0;list-style:none}
+.goal{display:grid;grid-template-columns:20px 1fr;column-gap:12px;padding:6px 0}
+.goal > .ic{grid-row:1 / span 2;margin:3px 0 0}
+.goal-text{font-style:italic}
+.goal-text,.goal-status{grid-column:2}
+.goal-status{display:block;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.goal-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.goals-wrap{padding:12px 20px;background:var(--tint);border-radius:var(--r)}
+.chart .ic-chart{color:var(--muted)}
+.chart-wrap{padding:16px 16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.chart{display:block;width:100%;height:auto}
+.chart text{font-family:var(--font);font-size:14px;fill:var(--muted)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--line-strong);stroke-width:1}
+.chart .base{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 4}
+.chart .thr{stroke:var(--worse);stroke-width:1.2;stroke-dasharray:6 4}
+.chart .estband{fill:var(--ai-band)}
+.chart .est{fill:none;stroke:var(--ai);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .est-end{fill:var(--ai);stroke:var(--surface);stroke-width:2}
+/* Each check-in's own estimate: faint, so the smoothed line stays the reading */
+.chart .ci-est{fill:var(--ai);fill-opacity:.45}
+.chart .hv-ci{fill:none;stroke:var(--ai);stroke-width:1.5}
+.chart .phq{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.chart .evt{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.chart .visit{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.chart .i9-pos{fill:var(--safety);font-weight:600}
+.chart .noest{font-size:16px}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+/* Who brought up the AURORA data today: two tick boxes at the foot of the summary band */
+.disc{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;row-gap:8px;margin-top:20px}
+.disc-q{font-weight:600}
+.disc label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.disc input{width:16px;height:16px;margin:0}
+
+/* Patient page layout: the summary band, a two-column middle and the full-width trend; one column in narrow windows */
+.band-inner{max-width:70rem;margin:0 auto;padding:28px 24px 24px}
+.pt-band{background:var(--surface);border-bottom:1px solid var(--line)}
+.pt-band .stats{margin-top:20px;border:0;background:transparent}
+.stat.flagged{background:var(--safety-tint);box-shadow:inset 3px 0 0 var(--safety);border-radius:var(--r)}
+.stat.flagged + .stat{border-left-color:transparent}
+.pt-page{padding-top:8px}
+.pt-sections{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-areas:"changes goals" "trend trend" "notes .";column-gap:24px;align-items:start}
+.pt-changes{order:1;grid-area:changes}.pt-trend{order:2;grid-area:trend}.pt-goals{order:3;grid-area:goals}.pt-notes{order:4;grid-area:notes}
+/* Your notes (draft): dated, newest first, with a box to add one */
+.note-list{list-style:none;margin:0;padding:0}
+.note{padding:8px 0}
+.note + .note{border-top:1px solid var(--line)}
+.note-date{display:block;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.note-text{display:block}
+.note-acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:4px;font-size:var(--fs-sm)}
+.note .note-input{margin-top:4px}
+/* Wider than .ho-input's 18 rem, now that the notes sit in the wide column */
+.pt-notes .ho-input.note-input{width:min(40rem,100%)}
+.disc-saved{font-size:var(--fs-sm)}
+.note-add{display:grid;justify-items:start;gap:8px;margin-top:12px}
+.note-input{resize:vertical}
+.disc .disc-said{flex-basis:100%;flex-direction:column;align-items:flex-start;gap:4px;cursor:auto}
+.disc-said .ho-input{width:min(32rem,100%);resize:vertical;line-height:1.5}
+.notes-wrap{padding:12px 20px 16px;background:var(--tint);border-radius:var(--r)}
+.scale{display:flex;align-items:center;gap:6px;max-width:240px;margin-top:6px;color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.scale svg{flex:1;min-width:0;width:100%;height:auto}
+.scale-track{stroke:var(--line-strong);stroke-width:3;stroke-linecap:round}
+.scale-tick{stroke:var(--line-strong);stroke-width:1.5}
+.scale-unc{fill:var(--ai-band)}
+.scale-base{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:2 2}
+.scale-now{fill:var(--ai);stroke:#fff;stroke-width:1.5}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.on{background:var(--ink)}
+.dot.off{box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.chart .zone{fill:var(--worse-zone)}
+/* v3: trend status line, expected range (first 3 months of care), persistence line, drivers panel */
+.pt-status{display:flex;align-items:center;flex-wrap:wrap;margin-top:10px;font-weight:600}
+.pt-status .muted{font-weight:400}
+.pt-status .tt-wrap{margin-left:5px}
+.chart .expband{fill:var(--expected)}
+.chart .persist{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:1 3}
+.drv-toggle{margin-top:6px;padding-left:0;padding-right:0}
+.drivers{margin-top:4px}
+.drv{display:block;width:100%;height:auto}
+.drv text{font-family:var(--font);font-size:14px;fill:var(--muted)}
+.drv .drv-name{fill:var(--ink);font-weight:600}
+.drv .drv-now-label{fill:var(--ink)}
+.drv .drv-line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.drv .drv-usual{stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:2 3}
+.drv .drv-now{fill:var(--ink)}
+.drv .drv-sep{stroke:var(--line)}
+.drv .evt{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.drv .hit{fill:transparent;cursor:crosshair}
+.drv .drv-hv{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.drv .ic-chart{color:var(--muted)}
+/* Trend hover readout: one column per day; also by keyboard (focus the chart, arrow keys) */
+.chart-box{position:relative;container-type:inline-size;--chart-fs:14}
+/* The line where Worse than baseline begins is labeled with that status's name, in HTML over the chart so it can carry
+   an ⓘ. It sits in the column of line labels (x 750 of 880), on two lines centered on the line, and scales with the
+   chart like the SVG labels: --chart-fs follows their font sizes. */
+.thr-tag{position:absolute;left:calc(750 / 880 * 100%);width:calc(128 / 880 * 100%);transform:translateY(-50%);font-size:calc(var(--chart-fs) * 100cqw / 880);line-height:1.2;color:var(--worse-text);text-wrap:balance}
+.thr-tag .tt-wrap{margin-left:4px}
+.thr-tag .thr-last{white-space:nowrap}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart .guide{stroke:var(--muted);stroke-width:1}
+.chart .hv-est{fill:var(--surface);stroke:var(--ai);stroke-width:2.5}
+.chart .hv-phq{fill:none;stroke:var(--ink);stroke-width:1.5}
+.chart:focus{outline:none}
+.chart:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r)}
+.tip{position:absolute;top:13%;z-index:5;min-width:13rem;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:var(--fs-sm);line-height:var(--lh-sm);pointer-events:none;transition:left .08s linear}
+.tip.right{transform:translateX(14px)}
+.tip.left{transform:translateX(calc(-100% - 14px))}
+.tip-head{margin-bottom:4px;font-weight:600}
+.tip-row{display:flex;justify-content:space-between;gap:20px}
+.tip-k{color:var(--muted)}
+.tip-v{font-weight:600;font-variant-numeric:tabular-nums}
+.tip-v.muted{font-weight:400}
+.tip-v.i9-pos{color:var(--safety)}
+.tip-event{display:flex;align-items:flex-start;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.tip-event .ic{margin-top:1px}
+.tip-hint{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted)}
+/* Check-ins tile: a filled dot opens its check-in (pointer only; "Latest check-in" and the chart do the same by keyboard) */
+.dot.on{cursor:pointer}
+.dot.on:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
+
+/* Chart labels scale with the chart: raise them as it narrows so they stay at least about 15px, and grow with zoom */
+@media screen and (max-width:66rem){.chart text{font-size:15px}.chart-box{--chart-fs:15}}
+/* Narrow windows and 200% zoom (WCAG 1.4.4): larger chart labels, tiles 2 x 2, one column */
+@media screen and (max-width:60rem){
+  .chart text{font-size:20px}
+  .chart-box{--chart-fs:20}
+  .thr-tag .tt-wrap{margin-left:0}
+  .chart .noest{font-size:22px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .pt-sections{display:flex;flex-direction:column;align-items:stretch}
+}

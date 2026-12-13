@@ -1,0 +1,23 @@
+/* Site PI page, Site settings and Your settings (draft) */
+.site-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}
+.site-page .h2,.set-page .h2{margin:0 0 12px}
+.site-list{--cols:minmax(150px,1.2fr) 96px 120px 84px minmax(170px,1.5fr) minmax(0,2fr)}
+.srow{min-height:44px;padding-top:8px;padding-bottom:8px}
+.srow + .srow{border-top:1px solid var(--line)}
+.cl-name,.cl-note{font-weight:600}
+.site-draft{margin-top:20px}
+.set-sec{margin-top:32px}
+.set-sec .muted{margin:0 0 10px;max-width:70ch}
+.set-list{margin:0;padding-left:1.2em}
+.set-h3{margin:20px 0 6px;font-size:var(--fs-md);line-height:var(--lh-md);font-weight:600}
+.set-sec .set-opt .muted{margin:0}
+.set-indent{margin-left:24px}
+.set-sec .set-eg{margin:0;font-weight:400}
+.set-sec .set-draft{margin-top:12px;max-width:70ch}
+.set-pts{margin:10px 0 0}
+
+/* Narrow windows and 200% zoom (WCAG 1.4.4) */
+@media screen and (max-width:60rem){
+  .list.site-list{--cols:minmax(0,1.3fr) 5rem 6.5rem 5rem}
+  .site-list .lhead > span:nth-child(5){display:none}
+}

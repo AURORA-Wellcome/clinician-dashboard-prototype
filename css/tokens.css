@@ -1,0 +1,22 @@
+/* Design tokens (DESIGN.md, Tokens). Add a value there before using it here: npm test checks that the two agree.
+   The page loads the font, Source Sans 3, from Google Fonts. */
+:root{
+  --font:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* Type in rem, so the browser's text-size setting applies: body 17 px, nothing below 15 px (DESIGN.md, Type) */
+  --fs-sm:.9375rem;--lh-sm:1.3125rem;--fs-md:1.0625rem;--lh-md:1.5rem;--fs-lg:1.3125rem;--lh-lg:1.75rem;--fs-xl:2rem;--lh-xl:2.5rem;
+  --ink:#1F2A33;--muted:#5B6B78;--line:#E3E7EA;--surface:#FFFFFF;--page:#F7F8FA;--hover:#F2F5F7;
+  --accent:#0072B2;
+  --safety:#C0271A;
+  --worse:#D55E00;--worse-text:#9C4400;
+  --stable:#009E73;--stable-text:#00795A;
+  --nodata:#768692;--nodata-text:#4C6272;
+  --ai:#C67F00;--ai-band:rgba(198,127,0,.16);
+  --line-strong:#C5CDD4;--tint:#EEF2F6;
+  --safety-tint:rgba(192,39,26,.06);--worse-tint:rgba(213,94,0,.07);--nodata-tint:rgba(118,134,146,.09);--stable-tint:rgba(0,158,115,.07);--worse-zone:rgba(213,94,0,.06);
+  --expected:rgba(91,107,120,.12);
+  --r:6px;
+}
+/* Print: a 10 pt body and 9 pt notes, for the patient page's one-page session brief (print.css) */
+@media print{
+  :root{--fs-sm:9pt;--lh-sm:12pt;--fs-md:10pt;--lh-md:13.5pt;--fs-lg:12pt;--lh-lg:16pt;--fs-xl:18pt;--lh-xl:22pt}
+}
