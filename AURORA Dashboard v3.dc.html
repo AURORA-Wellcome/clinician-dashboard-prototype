@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="./css/tokens.css?v=1f107b9bc8">
 <link rel="stylesheet" href="./css/base.css?v=436f7d2f1a">
 <link rel="stylesheet" href="./css/review.css?v=06927e80d0">
-<link rel="stylesheet" href="./css/caseload.css?v=c4a67ea021">
+<link rel="stylesheet" href="./css/caseload.css?v=d6d9e82a55">
 <link rel="stylesheet" href="./css/patient.css?v=8a66bf872f">
 <link rel="stylesheet" href="./css/checkin.css?v=e3301f3ced">
 <link rel="stylesheet" href="./css/refined.css?v=eeaa7ac778">
@@ -99,6 +99,7 @@
     </sc-if>
     <sc-if value="{{ !listEmpty }}">
     <div class="{{ listCls }}">
+      <sc-if value="{{ !tiersOn }}">
       <div class="lrow lhead">
         <sc-if value="{{ byVisit }}"><span>Time</span></sc-if>
         <span><button type="button" class="sort-btn" aria-label="{{ sortName.label }}" onClick="{{ sortName.go }}">Patient<sc-if value="{{ sortName.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortName.mark }}</span></sc-if></button></span>
@@ -108,12 +109,24 @@
         <span class="nowrap">App check-ins <span class="tt-wrap" onMouseEnter="{{ tips.ci.enter }}" onMouseLeave="{{ tips.ci.leave }}"><button type="button" class="{{ tips.ci.btnCls }}" aria-label="About check-ins" aria-describedby="tt-ci" onClick="{{ tips.ci.toggle }}" onFocus="{{ tips.ci.focus }}" onBlur="{{ tips.ci.blur }}">ⓘ</button><span id="tt-ci" role="tooltip" class="{{ tips.ci.cls }}"><sc-for list="{{ tips.ci.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
         <span>Flag</span>
       </div>
+      </sc-if>
       <sc-for list="{{ groups }}" as="g">
         <sc-if value="{{ g.isStatus }}">
           <div class="grp {{ g.cls }}"><svg class="mk" viewBox="0 0 10 10"><path d="{{ g.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ g.shape2 }}" fill="currentColor"></path></svg>{{ g.title }}<span class="count">{{ g.count }}</span><sc-if value="{{ g.note }}"><span class="grp-note">{{ g.note }}</span></sc-if></div>
         </sc-if>
         <sc-if value="{{ g.isTier }}">
           <div class="grp-tier {{ g.cls }}"><span class="tier-title">{{ g.title }}</span><sc-if value="{{ g.note }}"><span class="tier-note">{{ g.note }}</span></sc-if><span class="count">{{ g.count }}</span></div>
+        </sc-if>
+        <sc-if value="{{ g.head }}">
+          <div class="lrow lhead">
+            <sc-if value="{{ byVisit }}"><span>Time</span></sc-if>
+            <span><button type="button" class="sort-btn" aria-label="{{ sortName.label }}" onClick="{{ sortName.go }}">Patient<sc-if value="{{ sortName.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortName.mark }}</span></sc-if></button></span>
+            <sc-if value="{{ visitCol }}"><span>Next visit</span></sc-if>
+            <sc-if value="{{ byVisit }}"><span>Status</span></sc-if>
+            <sc-if value="{{ showSev }}"><span><button type="button" class="sort-btn" aria-label="{{ sortSev.label }}" onClick="{{ sortSev.go }}">Severity <span class="ai">(AI)</span><sc-if value="{{ sortSev.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortSev.mark }}</span></sc-if></button> <span class="tt-wrap" onMouseEnter="{{ tips.sev.enter }}" onMouseLeave="{{ tips.sev.leave }}"><button type="button" class="{{ tips.sev.btnCls }}" aria-label="About severity" aria-describedby="tt-sev" onClick="{{ tips.sev.toggle }}" onFocus="{{ tips.sev.focus }}" onBlur="{{ tips.sev.blur }}">ⓘ</button><span id="tt-sev" role="tooltip" class="{{ tips.sev.cls }}"><sc-for list="{{ tips.sev.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span></sc-if>
+            <span class="nowrap">App check-ins <span class="tt-wrap" onMouseEnter="{{ tips.ci.enter }}" onMouseLeave="{{ tips.ci.leave }}"><button type="button" class="{{ tips.ci.btnCls }}" aria-label="About check-ins" aria-describedby="tt-ci" onClick="{{ tips.ci.toggle }}" onFocus="{{ tips.ci.focus }}" onBlur="{{ tips.ci.blur }}">ⓘ</button><span id="tt-ci" role="tooltip" class="{{ tips.ci.cls }}"><sc-for list="{{ tips.ci.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
+            <span>Flag</span>
+          </div>
         </sc-if>
         <sc-if value="{{ g.isDay }}">
           <div class="grp day"><sc-if value="{{ g.rel }}"><span class="rel">{{ g.rel }}, </span></sc-if>{{ g.title }}</div>
@@ -1329,11 +1342,15 @@ class Component extends DCLogic {
     const TIERS = [{ keys: ['safety'], title: 'Look at these first', note: 'Safety flags' },
       { keys: ['worse', 'notimp'], title: 'Next', note: 'Worse than baseline or not improving' },
       { keys: ['nodata', 'stable'], title: 'Everyone else', note: '' }];
+    let headDone = false;
     const shownGroups = !tiersOn ? groups.map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, rowCls: '' })) })) : TIERS.flatMap((t, i) => {
       const gs = groups.filter((g) => g.isStatus && t.keys.some((k) => STATUS[k].cls === g.cls));
       if (!gs.length) return [];
       const n = gs.reduce((a, g) => a + g.rows.length, 0);
-      return [{ isTier: true, cls: `tier tier-${i + 1}`, title: t.title, note: t.note, count: String(n), rows: [] }, ...gs.map((g) => (i === 0
+      // The column headings follow the cards, above the first tier shown as rows, since the cards don't use them
+      const head = i > 0 && !headDone ? [{ head: true, rows: [] }] : [];
+      if (head.length) headDone = true;
+      return [{ isTier: true, cls: `tier tier-${i + 1}`, title: t.title, note: t.note, count: String(n), rows: [] }, ...head, ...gs.map((g) => (i === 0
         // Tier 1: safety-flagged patients as cards side by side (Chris, December 14), not full-width rows
         ? { ...g, cards: true, cardRows: g.rows, rows: [] }
         : { ...g, rows: g.rows.map((r) => ({ ...r, rowCls: `tier-row tier-row-${i + 1}` })) }))];
@@ -2192,7 +2209,7 @@ class Component extends DCLogic {
         tab('By status', byStatus && !s.sort, () => this.go({ order: 'status', sort: '', sortRev: false })),
         tab('By next visit', !byStatus, () => this.go({ order: 'visit', sort: '', sortRev: false }))
       ],
-      byStatus, byVisit: !byStatus, groups: shownGroups, peek, showSev: s.sevCol !== false,
+      byStatus, byVisit: !byStatus, groups: shownGroups, tiersOn, peek, showSev: s.sevCol !== false,
       // Visit dates: off by default; on shows the list by next visit, the next-visit line and the chart's visits
       visitCol: byStatus && s.dates, orderCtl: s.view === 'list' && s.dates, datesCtl: s.view === 'list' || s.view === 'patient',
       datesTabs: [tab('Not known', !s.dates, () => this.go({ dates: false })), tab('Known', s.dates, () => this.go({ dates: true }))],

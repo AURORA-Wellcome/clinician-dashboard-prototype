@@ -11,7 +11,8 @@
 .list.by-status.no-dates.no-sev{--cols:minmax(170px,1.4fr) 148px minmax(0,2.6fr)}
 /* Three tiers (review option): a heading for each tier, and safety-flagged patients in boxes of their own */
 .grp-tier{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:20px;padding:10px 20px 6px;font-size:var(--fs-lg);font-weight:600}
-.lhead + .grp-tier{margin-top:4px}
+.lhead + .grp-tier,.list > .grp-tier:first-child{margin-top:4px}
+.grp-tier + .lhead{margin-top:2px}
 .grp-tier .tier-note{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
 .grp-tier .count{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
 .grp-tier.tier-1{color:var(--safety)}
