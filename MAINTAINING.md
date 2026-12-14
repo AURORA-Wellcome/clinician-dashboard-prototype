@@ -43,7 +43,7 @@ Pages still open straight from disk, since browsers load stylesheets from local 
 
 ## Deep links
 
-A link can open a specific page and settings:
+A link can open a specific page and settings (v3 also keeps them as the browser's history: `go()` adds an entry when the page, patient or check-in changes and replaces it when only a setting changes, so Back moves between pages):
 - `#view=list&dates=1` shows visit dates, which are off by default (the list is then grouped by status, by last name). With them on, `&order=visit` (by next visit, the default) or `&order=status`. By next visit, `&flagged=day` (the default) lists safety-flagged patients under their visit day, `&flagged=pinned` only in a group at the top, and `&flagged=both` in both places (v3).
 - `#view=list&sort=name` or `&sort=sev` (v3: the patients list sorted by last name or by severity, safety flags first; add `&rev=1` to reverse)
 - `#view=patient&p=delgado`; `&lead=ai` puts the AI estimate's tile first (v3)

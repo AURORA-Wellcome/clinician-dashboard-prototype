@@ -189,7 +189,7 @@
     { k: 'wel-sec', sel: '.wel-sec', id: (el) => clean(el.querySelector('.h2')), label: (id) => `Welcome: ${id}` },
     { k: 'set-sec', sel: '.set-sec', id: (el) => clean(el.querySelector('.h2')), label: (id) => `Settings: ${id}` },
     { k: 'row', sel: '.list > .row', id: (el) => clean(el.querySelector('.pt-name')), label: (id) => `Row: ${id}` },
-    { k: 'group', sel: '.list > .grp', id: (el) => without(el, '.count, .rel'), label: (id) => `Group: ${id}` },
+    { k: 'group', sel: '.list > .grp', id: (el) => without(el, '.count, .rel, .grp-note'), label: (id) => `Group: ${id}` },
     { k: 'columns', sel: '.list > .lhead', label: () => 'Column headings' },
     { k: 'list', sel: '.list', label: () => 'Patients list' },
     { k: 'greet', sel: '.greet', label: () => 'Greeting band' },
@@ -267,7 +267,7 @@
   }
   // Parts renamed since notes were pinned to them, so those notes keep their place. The old name is tried first,
   // since v2 keeps some of them.
-  const RENAMED = { 'tile:Check-ins': 'tile:AURORA check-ins', 'tile:Check-ins done': 'tile:AURORA check-ins', 'group:Too few check-ins': 'group:Too few check-ins for a status' };
+  const RENAMED = { 'tile:Check-ins': 'tile:App check-ins', 'tile:Check-ins done': 'tile:App check-ins', 'tile:AURORA check-ins': 'tile:App check-ins', 'group:Too few check-ins': 'group:Too few check-ins for a status' };
   function findAnchor(key) {
     const root = dcRoot();
     if (!root || !key) return null;
