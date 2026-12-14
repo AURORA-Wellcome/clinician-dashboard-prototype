@@ -17,6 +17,8 @@
 .grp-tier .count{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
 .grp-tier.tier-1{color:var(--safety)}
 .tiers .grp-tier + .grp{margin-top:0}
+/* No counts in the tiers view (Chris, December 14) */
+.tiers .grp-tier .count,.tiers .grp .count{display:none}
 .tier-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:12px;padding:6px 20px 8px}
 .tier-card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1.5px solid var(--safety);border-radius:var(--r);background:var(--safety-tint);box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer}
 .tier-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.14)}
