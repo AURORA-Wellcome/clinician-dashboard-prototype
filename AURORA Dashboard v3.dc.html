@@ -12,15 +12,15 @@
 <link rel="stylesheet" href="./css/tokens.css?v=1f107b9bc8">
 <link rel="stylesheet" href="./css/base.css?v=436f7d2f1a">
 <link rel="stylesheet" href="./css/review.css?v=06927e80d0">
-<link rel="stylesheet" href="./css/caseload.css?v=0976d81fc1">
-<link rel="stylesheet" href="./css/patient.css?v=deca102c12">
+<link rel="stylesheet" href="./css/caseload.css?v=83ea0479a4">
+<link rel="stylesheet" href="./css/patient.css?v=f3874c5b2e">
 <link rel="stylesheet" href="./css/checkin.css?v=e3301f3ced">
 <link rel="stylesheet" href="./css/refined.css?v=eeaa7ac778">
 <link rel="stylesheet" href="./css/dialogs.css?v=d56ea5afb2">
 <link rel="stylesheet" href="./css/handout.css?v=e91d5420ce">
 <link rel="stylesheet" href="./css/site.css?v=0204dc5bcf">
 <link rel="stylesheet" href="./css/print.css?v=37f516725a">
-<script src="./mock-data.js?v=e0007ba962"></script>
+<script src="./mock-data.js?v=c4a9001447"></script>
 <script src="./status-rules.js?v=dc506b652f"></script>
 <script src="./support.js?v=8fe7df7440"></script>
 </head>
@@ -103,12 +103,12 @@
         <sc-if value="{{ visitCol }}"><span>Next visit</span></sc-if>
         <sc-if value="{{ byVisit }}"><span>Status</span></sc-if>
         <span><button type="button" class="sort-btn" aria-label="{{ sortSev.label }}" onClick="{{ sortSev.go }}">Severity <span class="ai">(AI)</span><sc-if value="{{ sortSev.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortSev.mark }}</span></sc-if></button> <span class="tt-wrap" onMouseEnter="{{ tips.sev.enter }}" onMouseLeave="{{ tips.sev.leave }}"><button type="button" class="{{ tips.sev.btnCls }}" aria-label="About severity" aria-describedby="tt-sev" onClick="{{ tips.sev.toggle }}" onFocus="{{ tips.sev.focus }}" onBlur="{{ tips.sev.blur }}">ⓘ</button><span id="tt-sev" role="tooltip" class="{{ tips.sev.cls }}"><sc-for list="{{ tips.sev.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
-        <span class="nowrap">AURORA check-ins <span class="tt-wrap" onMouseEnter="{{ tips.ci.enter }}" onMouseLeave="{{ tips.ci.leave }}"><button type="button" class="{{ tips.ci.btnCls }}" aria-label="About check-ins" aria-describedby="tt-ci" onClick="{{ tips.ci.toggle }}" onFocus="{{ tips.ci.focus }}" onBlur="{{ tips.ci.blur }}">ⓘ</button><span id="tt-ci" role="tooltip" class="{{ tips.ci.cls }}"><sc-for list="{{ tips.ci.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
+        <span class="nowrap">App check-ins <span class="tt-wrap" onMouseEnter="{{ tips.ci.enter }}" onMouseLeave="{{ tips.ci.leave }}"><button type="button" class="{{ tips.ci.btnCls }}" aria-label="About check-ins" aria-describedby="tt-ci" onClick="{{ tips.ci.toggle }}" onFocus="{{ tips.ci.focus }}" onBlur="{{ tips.ci.blur }}">ⓘ</button><span id="tt-ci" role="tooltip" class="{{ tips.ci.cls }}"><sc-for list="{{ tips.ci.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
         <span>Flag</span>
       </div>
       <sc-for list="{{ groups }}" as="g">
         <sc-if value="{{ g.isStatus }}">
-          <div class="grp {{ g.cls }}"><svg class="mk" viewBox="0 0 10 10"><path d="{{ g.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ g.shape2 }}" fill="currentColor"></path></svg>{{ g.title }}<span class="count">{{ g.count }}</span></div>
+          <div class="grp {{ g.cls }}"><svg class="mk" viewBox="0 0 10 10"><path d="{{ g.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ g.shape2 }}" fill="currentColor"></path></svg>{{ g.title }}<span class="count">{{ g.count }}</span><sc-if value="{{ g.note }}"><span class="grp-note">{{ g.note }}</span></sc-if></div>
         </sc-if>
         <sc-if value="{{ g.isDay }}">
           <div class="grp day"><sc-if value="{{ g.rel }}"><span class="rel">{{ g.rel }}, </span></sc-if>{{ g.title }}</div>
@@ -189,8 +189,8 @@
         <sc-if value="{{ !aiFirst }}">
         <div class="stat">
           <div class="stat-label">PHQ-9 <span class="ai">(patient, {{ pt.phqDate }})</span></div>
-          <div class="stat-value hero num">{{ pt.phqNow }}</div>
-          <div class="stat-note muted">{{ pt.phqBand }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
+          <div class="stat-value hero num">{{ pt.phqNow }}<sc-if value="{{ pt.phqBand }}"><span class="band-word">{{ pt.phqBand }}</span></sc-if></div>
+          <div class="stat-note muted">{{ pt.phqRange }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
             <sc-if value="{{ pt.hasPhqItems }}"><div class="stat-note no-print"><button type="button" class="linkbtn" onClick="{{ pt.openPhqItems }}">Answers by question</button></div></sc-if>
         </div>
         </sc-if>
@@ -216,13 +216,13 @@
         <sc-if value="{{ aiFirst }}">
         <div class="stat">
           <div class="stat-label">PHQ-9 <span class="ai">(patient, {{ pt.phqDate }})</span></div>
-          <div class="stat-value hero num">{{ pt.phqNow }}</div>
-          <div class="stat-note muted">{{ pt.phqBand }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
+          <div class="stat-value hero num">{{ pt.phqNow }}<sc-if value="{{ pt.phqBand }}"><span class="band-word">{{ pt.phqBand }}</span></sc-if></div>
+          <div class="stat-note muted">{{ pt.phqRange }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
             <sc-if value="{{ pt.hasPhqItems }}"><div class="stat-note no-print"><button type="button" class="linkbtn" onClick="{{ pt.openPhqItems }}">Answers by question</button></div></sc-if>
         </div>
         </sc-if>
         <div class="stat">
-          <div class="stat-label">AURORA check-ins <span class="ai">(14 days)</span></div>
+          <div class="stat-label">App check-ins <span class="ai">(14 days)</span></div>
           <div class="stat-value num">{{ pt.ciText }}</div>
           <sc-if value="{{ distinct }}"><div class="tt-wrap dots-wrap" aria-hidden="true" onMouseEnter="{{ tips.dots.enter }}" onMouseLeave="{{ tips.dots.leave }}"><div class="dots"><sc-for list="{{ pt.ciDots }}" as="d"><span class="{{ d.cls }}" onClick="{{ d.open }}"></span></sc-for></div><span id="tt-dots" class="{{ tips.dots.cls }}"><sc-for list="{{ tips.dots.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></div></sc-if>
           <div class="stat-note muted">{{ pt.ciNote }}</div>
@@ -230,7 +230,7 @@
         </div>
       </div>
       <sc-if value="{{ pt.discordant }}"><p class="callout">The patient’s PHQ-9 and the AI severity estimate differ by more than its uncertainty. The AI severity estimate supplements the patient’s own account; it doesn’t replace it.</p></sc-if>
-      <div class="disc no-print" role="group" aria-labelledby="disc-q"><span class="disc-q" id="disc-q">Today:</span><label><input type="checkbox" checked="{{ disc.pt }}" onChange="{{ disc.togglePt }}"> The patient brought up their AURORA data</label><label><input type="checkbox" checked="{{ disc.me }}" onChange="{{ disc.toggleMe }}"> I brought up their AURORA data</label><sc-if value="{{ disc.any }}"><span class="disc-saved muted">Saved, in Your notes</span></sc-if><sc-if value="{{ disc.any }}"><label class="disc-said"><span>Patient’s reaction <span class="muted">(optional)</span></span><textarea class="ho-input" rows="3" value="{{ disc.said }}" onChange="{{ disc.setSaid }}"></textarea></label></sc-if></div>
+      <div class="disc no-print" role="group" aria-labelledby="disc-q"><span class="disc-q" id="disc-q">Today:</span><label><input type="checkbox" checked="{{ disc.pt }}" onChange="{{ disc.togglePt }}"> The patient brought up their AURORA data</label><label><input type="checkbox" checked="{{ disc.me }}" onChange="{{ disc.toggleMe }}"> I brought up their AURORA data</label><label><input type="checkbox" checked="{{ disc.no }}" onChange="{{ disc.toggleNo }}"> AURORA wasn’t brought up</label><sc-if value="{{ disc.saved }}"><span class="disc-saved muted">Saved, in Your notes</span></sc-if><sc-if value="{{ disc.any }}"><label class="disc-said"><span>Patient’s reaction <span class="muted">(optional)</span></span><textarea class="ho-input" rows="3" value="{{ disc.said }}" onChange="{{ disc.setSaid }}"></textarea></label></sc-if></div>
     </div>
   </div>
 
@@ -322,6 +322,8 @@
                     <path class="drv-line" d="{{ r.d }}" pathLength="1"></path>
                     <circle class="drv-now" cx="{{ r.nowX }}" cy="{{ r.nowY }}" r="{{ drv.dotR }}"></circle>
                     <sc-if value="{{ r.hasHv }}"><circle class="drv-hv" cx="{{ r.hvX }}" cy="{{ r.hvY }}" r="4.5"></circle></sc-if>
+                    <sc-for list="{{ r.odd }}" as="o"><circle class="drv-odd" cx="{{ o.cx }}" cy="{{ o.cy }}" r="7"></circle></sc-for>
+                    <sc-if value="{{ r.hasOddLabel }}"><text class="drv-odd-label" x="{{ r.oddX }}" y="{{ r.nameY }}">{{ r.oddLabel }}</text></sc-if>
                     <text class="drv-now-label" x="{{ drv.endX }}" y="{{ r.valY }}">{{ r.nowLabel }}</text>
                     <text x="{{ drv.endX }}" y="{{ r.cmpY }}">{{ r.cmpLabel }}</text>
                   </g>
@@ -329,6 +331,7 @@
                 <sc-for list="{{ drv.events }}" as="e"><line class="evt" x1="{{ e.x }}" x2="{{ e.x }}" y1="{{ drv.head }}" y2="{{ drv.h }}"></line></sc-for>
                 <sc-for list="{{ drv.hits }}" as="w"><rect class="hit" x="{{ w.x }}" y="0" width="{{ w.w }}" height="{{ drv.h }}" onMouseEnter="{{ w.enter }}" onClick="{{ w.click }}"></rect></sc-for>
               </svg>
+              <sc-if value="{{ drv.hasOdd }}"><p class="scaffold-note drv-odd-note">{{ drv.oddNote }}</p></sc-if>
             </div>
           </sc-if>
         </div>
@@ -786,7 +789,7 @@ const STATUS = {
   worse: { label: 'Worse than baseline', cls: 'st-worse', shape: 'M5 0.4L9.8 9.6H0.2Z' },
   notimp: { label: 'Not improving', cls: 'st-notimp', shape: 'M0.4 3.2H9.6V6.8H0.4Z' },
   nodata: { label: 'Too few check-ins for a status', cls: 'st-nodata', shape: 'M5 0A5 5 0 1 0 5 10A5 5 0 1 0 5 0ZM5 1.6A3.4 3.4 0 1 1 5 8.4A3.4 3.4 0 1 1 5 1.6Z', shape2: 'M5 1.6A3.4 3.4 0 0 0 5 8.4Z' },
-  stable: { label: 'On track', cls: 'st-stable', shape: 'M5 0A5 5 0 1 0 5 10A5 5 0 1 0 5 0Z' }
+  stable: { label: 'On track', note: 'Not worse than baseline, and improving as expected', cls: 'st-stable', shape: 'M5 0A5 5 0 1 0 5 10A5 5 0 1 0 5 0Z' }
 };
 const GROUP_ORDER = ['safety', 'worse', 'notimp', 'nodata', 'stable'];
 
@@ -810,6 +813,24 @@ const driversOf = (p) => {
     steps: WEEKS.map((_, i) => +(6.5 + 0.5 * wave(i, 1.3)).toFixed(1)),
     contact: WEEKS.map((_, i) => Math.round(8 + 1.2 * wave(i, 2.1)))
   };
+};
+
+// Weeks when a phone-sensing measure ran against the severity trend (bead aurora-k2x9, draft): the AI estimate moved
+// SEV_MOVE or more points over the last SPAN weeks one way, while the measure sat at least SHIFT (a share of its usual
+// level) on the healthier side of usual when severity rose, or the less healthy side when it fell, having moved that way
+// over the same weeks. More sleep, steps and contact count as healthier. A mock rule: the real one should match the rule
+// that prompts a check-in from sensed data, which isn't set yet. A mark is something to ask about, not a sign that the
+// estimate or the sensor is wrong.
+const AGAINST = Object.freeze({ span: 4, sevMove: 2, shift: 0.2 });
+const againstWeeks = (est, vals, usual, x0) => {
+  const out = [];
+  for (let i = x0 + AGAINST.span; i < vals.length; i++) {
+    const e1 = est && est[i], e0 = est && est[i - AGAINST.span], v1 = vals[i], v0 = vals[i - AGAINST.span];
+    if (e1 == null || e0 == null || v1 == null || v0 == null || !usual) continue;
+    const dSev = e1 - e0, off = (v1 - usual) / usual, moved = v1 - v0;
+    if ((dSev >= AGAINST.sevMove && off >= AGAINST.shift && moved > 0) || (dSev <= -AGAINST.sevMove && off <= -AGAINST.shift && moved < 0)) out.push(i);
+  }
+  return out;
 };
 
 const BANDS = [{ name: 'minimal', lo: 0 }, { name: 'mild', lo: 5 }, { name: 'moderate', lo: 10 }, { name: 'moderately severe', lo: 15 }, { name: 'severe', lo: 20 }];
@@ -1050,11 +1071,20 @@ class Component extends DCLogic {
     if (Object.keys(o).length) this.setState(o);
     // A link to another page or check-in starts it fresh: transcript closed, nothing marked, and the handout's name,
     // ticks and language cleared
+    // Back and Forward arrive here too (go() gives each page its own history entry). The entry the page first opened
+    // with may have no address after #, which means the page's default view. Back restores the scroll position the
+    // entry was left at; a new link opens at the top.
     this.onHash = () => {
       const r = withDay(this.readHash());
+      if (!r.view) r.view = this.props.defaultView || 'list';
       const moved = ['view', 'pid', 'cday'].some((k) => k in r && r[k] !== this.state[k]);
-      this.setState(moved ? { ...r, tx: false, cAt: null, pAt: null, hoOff: [], hoLang: r.hoLang || null, hoText: {}, hoEdit: false } : r);
+      this.setState(moved ? { ...r, tx: false, cAt: null, pAt: null, hoOff: [], hoLang: r.hoLang || null, hoText: {}, hoEdit: false, factsOpen: false, phqOpen: false, alertOpen: false, recOpen: false, noteEdit: null, noteDel: null, hoverDay: null, peek: null, tip: null, tipPinned: false } : r);
+      if (moved) {
+        const y = (history.state && history.state.y) || 0;
+        setTimeout(() => { try { window.scrollTo(0, y); } catch (e) { /* ignore */ } }, 0);
+      }
     };
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
     window.addEventListener('hashchange', this.onHash);
     // Escape closes hover content anywhere (WCAG 1.4.13: dismissible)
     this.onEsc = (e) => { if (e.key === 'Escape') { clearTimeout(this.peekT); clearTimeout(this.tipT); this.setState({ peek: null, tip: null, tipPinned: false, factsOpen: false, phqOpen: false, alertOpen: false, recOpen: false }); } };
@@ -1101,7 +1131,17 @@ class Component extends DCLogic {
   go(o, opts = {}) {
     const next = { ...this.state, ...o };
     if (next.view === 'checkin') next.cday = resolveCday(next.pid, next.cday);
-    try { history.replaceState(null, '', `#view=${next.view}&p=${next.pid}${next.view === 'checkin' ? `&d=${next.cday}` : ''}&order=${next.order}&dates=${next.dates ? 1 : 0}&line=${next.greetLine}&icons=${next.icons ? 1 : 0}&style=${next.distinct ? 'distinct' : 'plain'}&text=${next.big ? 'larger' : 'current'}&clock=${next.clock24 ? 24 : 12}&look=${next.refined ? 'refined' : 'current'}&hero=${next.hero ? 1 : 0}&ho=${next.hoStyle || 'full'}&flagged=${next.flagged || 'day'}${next.empty ? '&empty=1' : ''}${next.lead === 'ai' ? '&lead=ai' : ''}${next.hoMeasure && next.hoMeasure !== 'phq' ? `&hom=${next.hoMeasure}` : ''}${next.sort ? `&sort=${next.sort}${next.sortRev ? '&rev=1' : ''}` : ''}`); } catch (e) { /* sandboxed preview */ }
+    // Another page, patient or check-in gets its own entry in the browser's history, so Back returns to the page before
+    // it (review note, December 14); a changed setting replaces the current entry. The entry left behind keeps its scroll
+    // position, which onHash restores on Back.
+    const url = `#view=${next.view}&p=${next.pid}${next.view === 'checkin' ? `&d=${next.cday}` : ''}&order=${next.order}&dates=${next.dates ? 1 : 0}&line=${next.greetLine}&icons=${next.icons ? 1 : 0}&style=${next.distinct ? 'distinct' : 'plain'}&text=${next.big ? 'larger' : 'current'}&clock=${next.clock24 ? 24 : 12}&look=${next.refined ? 'refined' : 'current'}&hero=${next.hero ? 1 : 0}&ho=${next.hoStyle || 'full'}&flagged=${next.flagged || 'day'}${next.empty ? '&empty=1' : ''}${next.lead === 'ai' ? '&lead=ai' : ''}${next.hoMeasure && next.hoMeasure !== 'phq' ? `&hom=${next.hoMeasure}` : ''}${next.sort ? `&sort=${next.sort}${next.sortRev ? '&rev=1' : ''}` : ''}`;
+    const moved = next.view !== this.state.view || next.pid !== this.state.pid || (next.view === 'checkin' && next.cday !== this.state.cday);
+    try {
+      if (moved && !opts.replace) {
+        history.replaceState({ ...(history.state || {}), y: window.scrollY }, '');
+        history.pushState(null, '', url);
+      } else history.replaceState(history.state, '', url);
+    } catch (e) { /* sandboxed preview */ }
     clearTimeout(this.peekT);
     clearTimeout(this.tipT);
     // The handout's ticks, language and edits belong to one printout: another page or patient starts fresh
@@ -1232,7 +1272,8 @@ class Component extends DCLogic {
       const diff = Math.round((new Date(TODAY.getFullYear(), MONTHS.indexOf(mon), Number(dd)) - TODAY) / 864e5);
       return { title: `${DAY_FULL[wd]}, ${MONTHS_FULL[MONTHS.indexOf(mon)]} ${dd}`, rel: diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : '' };
     };
-    const statusGroup = (k, rows) => ({ isStatus: true, cls: STATUS[k].cls, title: STATUS[k].label, shape: STATUS[k].shape, shape2: STATUS[k].shape2 || 'M0 0', rows });
+    // On track says what it means, as the other groups' names do (bead aurora-08pp): no off-track rule applies
+    const statusGroup = (k, rows) => ({ isStatus: true, cls: STATUS[k].cls, title: STATUS[k].label, note: STATUS[k].note || '', shape: STATUS[k].shape, shape2: STATUS[k].shape2 || 'M0 0', rows });
     // Day headers carry no count: the greeting band counts the visits, and where flagged patients are only in the top
     // group, a count would disagree with the rows below. Not scheduled has no times, so it runs by status, flags first.
     const dayGroups = (rows) => [...new Set(rows.map((p) => p.dayKey))].map((k) => ({ ...dayHead(k), isDay: true,
@@ -1289,12 +1330,14 @@ class Component extends DCLogic {
     // with other clinicians, patient outcomes, or anything about enrollment (DESIGN.md, Greeting band). Each line changes
     // over time, so the band stays worth reading. In production, one a day, rotating among those that apply: 'pages'
     // only when the share is high, 'flags' only when true, 'tips' in a clinician's first month. Mock numbers.
-    const ciTotal = PATIENTS.reduce((a, p) => a + rateOf(p)[0], 0);
+    const ciEnough = PATIENTS.filter((p) => { const [cn, cd] = rateOf(p); return cn / cd >= RULES.minCheckinShare; }).length;
     const TIPS = ['Tip: point at a week on the trend chart to see that week’s check-in', 'Tip: the Patient and Severity headings sort this list', 'Tip: rest the pointer on a patient for a quick summary'];
     const greetLines = {
-      // Then, on its own line, what the check-ins are already used for, so 107 doesn't read as 107 to review (review note,
-      // October 30). A line of its own, not a third fact, so the band's text column, and the art beside it, keep their width
-      checkins: { mark: icon('message-square'), text: `Your patients completed ${ciTotal} check-ins in the last 2 weeks`, note: 'Each patient’s AI severity estimate below is calculated from their check-ins' },
+      // Then, on its own line, what the check-ins are already used for, so the count doesn't read as a count to review
+      // (review note, October 30). A line of its own, not a third fact, so the band's text column, and the art beside it, keep their width
+      // Patients, not check-ins (bead aurora-08pp): a total like 107 doesn't say whether one patient or all of them stopped
+      // checking in. Counted against the same share the rules use for an estimate (RULES.minCheckinShare)
+      checkins: { mark: icon('message-square'), text: `${ciEnough} of your ${PATIENTS.length} patients have enough check-ins for an AI severity estimate`, note: 'Each patient’s AI severity estimate below is calculated from their check-ins' },
       // Reviews as the logging spec defines them (a patient's page with at least 10 seconds of active use), so the line
       // and the trial's review measure agree, and opening a page just to move the number doesn't count
       pages: { mark: null, text: `You looked at ${all.length - 1} of your ${all.length} patients’ pages this week` },
@@ -1360,7 +1403,10 @@ class Component extends DCLogic {
         : `${P.impW ? `, improving for ${P.impW} weeks` : ''}, ${P.ot.source === 'PHQ-9' ? 'from the PHQ-9 (too few check-ins for an AI severity estimate)' : 'from the AI severity estimate'}, ${P.ot.branch === 'early' ? `early in care (${countOf(Math.max(1, Math.round(P.ot.months)), 'month')})` : `${Math.round(P.ot.months)} months in care`}`,
       phqNow: phqNow == null ? '—' : String(phqNow),
       phqDate: iPhq >= 0 ? WEEKS[PHQ_WEEKS[iPhq]] : 'none yet',
-      phqBand: phqNow == null ? '' : bandOf(phqNow).charAt(0).toUpperCase() + bandOf(phqNow).slice(1) + ' range',
+      // The range's name beside the score, and its bounds in words below (bead aurora-08pp). Named for the PHQ-9 only,
+      // never for the AI estimate (bead aurora-dar)
+      phqBand: phqNow == null ? '' : bandOf(phqNow).charAt(0).toUpperCase() + bandOf(phqNow).slice(1),
+      phqRange: phqNow == null ? '' : `Range ${bandRange(phqNow).split(', ')[1]}`,
       ciNote: P.cn / P.cd < 0.25 ? 'Too few for an AI severity estimate' : P.cn / P.cd < 0.7 ? 'AI severity estimate less certain' : 'Enough for the AI severity estimate',
       safetyHead: P.safety ? P.safety.head : 'No safety flags',
       safetyCls: P.safety ? 'flag-safety' : '',
@@ -1612,7 +1658,9 @@ class Component extends DCLogic {
       show: s.drivers, expanded: s.drivers ? 'true' : 'false', refined: s.refined,
       toggleLabel: s.drivers ? 'Hide sleep, activity and contact' : 'Show sleep, activity and contact',
       // What the panel shows, in its ⓘ (review note, October 30: the paragraph above the charts moved there)
-      noteLines: ['From phone sensors, over the same weeks as the trend.', `Dotted lines show each measure’s usual level (its average over the first 4 weeks)${s.refined ? ', and the shading shows how far it has moved from it' : ''}.`, 'Point at either chart to see a week.', { cls: 'tt-note', text: 'Changes that line up with symptoms are possible contributors, not causes.' }],
+      noteLines: ['From phone sensors, over the same weeks as the trend.', `Dotted lines show each measure’s usual level (its average over the first 4 weeks)${s.refined ? ', and the shading shows how far it has moved from it' : ''}.`,
+        `A ring marks a week when a measure ran against the AI severity estimate’s trend: for example, activity well below usual while severity fell by ${AGAINST.sevMove} or more points over ${AGAINST.span} weeks.`,
+        'Point at either chart to see a week.', { cls: 'tt-note', text: 'Changes that line up with symptoms are possible contributors, not causes. Changes that don’t are worth asking about.' }],
       when: T(showHw ? `Week of ${WEEKS[hw]}` : 'Latest week'),
       L, R, endX: f(R + 10), head: DHEAD, h: DHEAD + DROW * drvDefs.length, viewBox: `0 0 880 ${DHEAD + DROW * drvDefs.length}`, dotR: s.refined ? 4 : 3.5,
       events: ch.events.map((e) => ({ x: e.x })),
@@ -1620,7 +1668,7 @@ class Component extends DCLogic {
       // check-in as it does on the trend (its page shows that week's phone sensing)
       hits: ch.hits
     };
-    const drvAria = [], drvHvAria = [];
+    const drvAria = [], drvHvAria = [], drvOdd = [];
     drv.rows = drvDefs.map((r, idx) => {
       const vals = DRV[r.key].map((v, i) => (i >= x0 && v != null ? [i, v] : null)).filter(Boolean);
       const first = vals.slice(0, 4);
@@ -1633,7 +1681,9 @@ class Component extends DCLogic {
       const curve = s.refined ? smoothPath(pts) : linePath(pts);
       const hvPt = showHw ? vals.find(([i]) => i === hw) : null;
       const sv = hvPt ? hvPt[1] : lv;
-      drvAria.push(`${r.name} ${r.fmt(lv)}, ${r.dfmt(lv - usual)}`);
+      const odd = againstWeeks(P.est, DRV[r.key], usual, x0);
+      drvAria.push(`${r.name} ${r.fmt(lv)}, ${r.dfmt(lv - usual)}${odd.length ? `, against the severity trend in ${countOf(odd.length, 'week')}` : ''}`);
+      if (odd.length) drvOdd.push(r.name.toLowerCase());
       if (hvPt) drvHvAria.push(`${r.name.toLowerCase()} ${r.fmt(sv)}, ${r.dfmt(sv - usual)}`);
       return {
         cls: `drv-row drv-${r.key}`, name: T(r.name), iconEl: s.refined ? iconAt(r.icon, 0, top + 6.5, 15) : null,
@@ -1642,10 +1692,15 @@ class Component extends DCLogic {
         d: curve, wash: `${curve} L${f(X(li))},${f(YY(usual))} L${f(pts[0][0])},${f(YY(usual))} Z`, usualY: f(YY(usual)),
         nowX: f(X(li)), nowY: f(YY(lv)),
         hasHv: !!hvPt && hvPt[0] !== li, hvX: hvPt ? f(X(hvPt[0])) : 0, hvY: hvPt ? f(YY(hvPt[1])) : 0,
-        nowLabel: T(r.fmt(sv)), cmpLabel: T(r.dfmt(sv - usual))
+        nowLabel: T(r.fmt(sv)), cmpLabel: T(r.dfmt(sv - usual)),
+        // Marked weeks: an open ring on the line, and in the Refined look a short label on the row's title line
+        odd: odd.map((i) => ({ cx: f(X(i)), cy: f(YY(DRV[r.key][i])) })), hasOddLabel: s.refined && odd.length > 0,
+        oddX: 104, oddLabel: T(`Against the severity trend: ${countOf(odd.length, 'week')}`)
       };
     });
     drv.aria = 'Phone sensing over the same weeks: ' + drvAria.join('; ');
+    drv.hasOdd = drvOdd.length > 0;
+    drv.oddNote = `Draft: ringed weeks are when ${drvOdd.join(' and ')} moved against the AI severity estimate’s trend. Worth asking the patient about; it doesn’t mean the estimate or the sensor is wrong. The rule is a placeholder.`;
     // With the panel open, the trend's readout also says that week's phone sensing
     if (s.drivers && hv.show && drvHvAria.length) hv.aria += ` Phone sensing, week of ${WEEKS[hw]}: ${drvHvAria.join('; ')}.`;
 
@@ -1828,7 +1883,7 @@ class Component extends DCLogic {
     ].filter(Boolean);
     const setLang = (l) => {
       this.setState({ hoLang: l });
-      try { const h = new URLSearchParams((location.hash || '').replace(/^#/, '')); h.set('lang', l); history.replaceState(null, '', '#' + h.toString()); } catch (e) { /* sandboxed preview */ }
+      try { const h = new URLSearchParams((location.hash || '').replace(/^#/, '')); h.set('lang', l); history.replaceState(history.state, '', '#' + h.toString()); } catch (e) { /* sandboxed preview */ }
     };
     const ho = {
       lang: hoL, t: HO, art: { front: curtain(0, 40, 0), back: curtain(170, 28, 5) },
@@ -1947,7 +2002,7 @@ class Component extends DCLogic {
     // Today's ticks, and the patient's reaction, show as today's entry (review note, October 30: where do
     // they go?). They change with the ticks, not here
     const dToday = (s.disc || {})[P.id] || {};
-    const ticksText = dToday.pt && dToday.me ? 'The patient brought up their AURORA data, and so did you.' : dToday.pt ? 'The patient brought up their AURORA data.' : dToday.me ? 'You brought up their AURORA data.' : '';
+    const ticksText = dToday.pt && dToday.me ? 'The patient brought up their AURORA data, and so did you.' : dToday.pt ? 'The patient brought up their AURORA data.' : dToday.me ? 'You brought up their AURORA data.' : dToday.no ? 'AURORA wasn’t brought up.' : '';
     const ticksNote = ticksText ? [{ date: 'Today', fromTicks: true, text: `${ticksText}${(dToday.said || '').trim() ? ` Patient’s reaction: “${dToday.said.trim()}”` : ''}` }] : [];
     const noteEdit = s.noteEdit && s.noteEdit.pid === P.id ? s.noteEdit : null;
     const noteDel = s.noteDel && s.noteDel.pid === P.id ? s.noteDel : null;
@@ -2047,6 +2102,7 @@ class Component extends DCLogic {
         'From 3 months: 10 or more for 2 weeks in a row.',
         'At any time: 6 or more above baseline.',
         'If check-ins are too few for an AI severity estimate, the same rules use the PHQ-9 (this trial only).',
+        'On track: none of these applies, so the patient is not worse than baseline and is improving as expected.',
         { cls: 'tt-note', text: 'Thresholds are placeholders until set from the AI severity estimate’s measured reliability.' }
       ]),
       // The check-in dots: pointer only, as the count and note beside them say the same in words
@@ -2134,13 +2190,19 @@ class Component extends DCLogic {
       goHandout: () => this.go({ view: 'handout' }),
       doPrint: () => { try { window.print(); } catch (e) { /* ignore */ } },
       printIcon: icon('printer'),
-      // Who brought up the AURORA data today, kept per patient. Either tick counts as discussed (aurora-1w3).
+      // Who brought up the AURORA data today, kept per patient. Either tick counts as discussed (aurora-1w3). "AURORA wasn't
+      // brought up" (bead aurora-fpnc) records a visit without discussion, so the log can tell it from a visit with nothing
+      // recorded; it clears the other two ticks, and either of them clears it. Whether the logging spec counts it is open.
       disc: (() => {
         const d = s.disc[P.id] || {};
-        const set = (k) => () => this.setState({ disc: { ...s.disc, [P.id]: { ...d, [k]: !d[k] } } });
+        const set = (k) => () => {
+          const on = !d[k];
+          const nd = k === 'no' ? { ...d, no: on, ...(on ? { pt: false, me: false } : {}) } : { ...d, [k]: on, ...(on ? { no: false } : {}) };
+          this.setState({ disc: { ...s.disc, [P.id]: nd } });
+        };
         // The patient's reaction to their data, in a three-line box, once either box is ticked (draft; bead aurora-hv1)
         const setSaid = (e) => { const v = e.target.value; this.setState((st) => ({ disc: { ...st.disc, [P.id]: { ...(st.disc[P.id] || {}), said: v } } })); };
-        return { pt: !!d.pt, me: !!d.me, togglePt: set('pt'), toggleMe: set('me'), any: !!(d.pt || d.me), said: d.said || '', setSaid };
+        return { pt: !!d.pt, me: !!d.me, no: !!d.no, togglePt: set('pt'), toggleMe: set('me'), toggleNo: set('no'), any: !!(d.pt || d.me), saved: !!(d.pt || d.me || d.no), said: d.said || '', setSaid };
       })(),
       factsOpen: s.factsOpen,
       phqOpen: s.phqOpen && !!pi, pi: pi || { title: '', d1: '', d0: '', hasPrev: false, rows: [], total: '' }, closePhqItems: () => this.setState({ phqOpen: false }),
@@ -2172,6 +2234,6 @@ class Component extends DCLogic {
 }
 </script>
 <!-- Review notes: scaffolding for the review, not part of the design -->
-<script src="./notes.js?v=cffcf297df" data-version="v3"></script>
+<script src="./notes.js?v=aca5a97eb6" data-version="v3"></script>
 </body>
 </html>

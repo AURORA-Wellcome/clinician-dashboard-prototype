@@ -13,8 +13,9 @@
 .sort-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .sort-btn{white-space:nowrap}
 .sort-mark{margin-left:3px;font-size:.7em}
-.grp{display:flex;align-items:center;margin-top:8px;padding:8px 20px;font-size:var(--fs-sm);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.grp{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;padding:8px 20px;font-size:var(--fs-sm);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .grp .count{margin-left:8px;color:var(--muted);font-weight:400;letter-spacing:0}
+.grp .grp-note{flex:1 1 16rem;margin-left:12px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
 .grp-link{margin-left:auto;letter-spacing:0;text-transform:none}
 .row{border-top:1px solid var(--line);cursor:pointer}
 .grp + .row{border-top:0}
