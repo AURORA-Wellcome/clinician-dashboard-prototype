@@ -5,6 +5,20 @@
 .list.by-visit{--cols:90px minmax(140px,1fr) 172px 116px 148px minmax(0,2.4fr)}
 /* Without visit dates: no Next visit column */
 .list.by-status.no-dates{--cols:minmax(170px,1.4fr) 116px 148px minmax(0,2.6fr)}
+/* Severity column hidden (review option): the same columns without it */
+.list.by-status.no-sev{--cols:minmax(170px,1.2fr) 184px 148px minmax(0,2.6fr)}
+.list.by-visit.no-sev{--cols:90px minmax(140px,1fr) 172px 148px minmax(0,2.4fr)}
+.list.by-status.no-dates.no-sev{--cols:minmax(170px,1.4fr) 148px minmax(0,2.6fr)}
+/* Three tiers (review option): a heading for each tier, and safety-flagged patients in boxes of their own */
+.grp-tier{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:20px;padding:10px 20px 6px;font-size:var(--fs-lg);font-weight:600}
+.lhead + .grp-tier{margin-top:4px}
+.grp-tier .tier-note{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
+.grp-tier .count{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
+.grp-tier.tier-1{color:var(--safety)}
+.tiers .grp-tier + .grp{margin-top:0}
+.tiers .row.tier-row-1{margin:8px 12px;padding:10px 6.5px;border:1.5px solid var(--safety);border-radius:var(--r);background:var(--safety-tint);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tiers .row.tier-row-1 .pt-name{font-size:var(--fs-lg)}
+.tiers .grp.st-safety{display:none}
 .lrow{display:grid;grid-template-columns:var(--cols);column-gap:16px;align-items:center;min-height:40px;padding:0 20px}
 .lhead{font-size:var(--fs-sm);font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
 /* Sortable headings: Patient and Severity sort the list (once, reversed, then back to the status groups) */
@@ -90,6 +104,9 @@
 @media screen and (max-width:60rem){
   .list.by-status{--cols:minmax(0,1.3fr) minmax(0,1.2fr) 5rem 5rem}
   .list.by-status.no-dates{--cols:minmax(0,1.6fr) 5rem 5rem}
+  .list.by-status.no-sev{--cols:minmax(0,1.3fr) minmax(0,1.2fr) 5rem}
+  .list.by-status.no-dates.no-sev{--cols:minmax(0,1.6fr) 5rem}
+  .list.by-visit.no-sev{--cols:5.5rem minmax(0,1.2fr) minmax(0,1.3fr) 5rem}
   .list.by-visit{--cols:5.5rem minmax(0,1.2fr) minmax(0,1.3fr) 5rem 5rem}
   .lrow{row-gap:2px}
   .row{padding-top:8px;padding-bottom:8px}

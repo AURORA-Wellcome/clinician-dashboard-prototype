@@ -316,7 +316,7 @@
     return {
       version: VERSION, view: page.view, pid: ['list', 'site', 'settings', 'account', 'welcome'].includes(page.view) || STATIC ? null : page.pid, pname: STATIC ? '' : patientName(), pageKey: pageKey(),
       commit: BUILD.commit, built: BUILD.built,
-      ctx: STATIC ? {} : { order: page.order, sort: page.sort ? page.sort + (page.sortRev ? '-reversed' : '') : null, dates: page.dates !== false, line: page.greetLine || '', style: page.distinct ? 'distinct' : 'plain', text: page.big ? 'larger' : 'current', icons: !!page.icons, clock: page.clock24 ? 24 : 12, drivers: !!page.drivers, look: page.refined ? 'refined' : 'current', hero: page.hero !== false, day: page.view === 'checkin' ? page.cday || null : null, lang: handoutLang(), ho: page.view === 'handout' ? (page.hoStyle === 'simple' ? 'simple' : 'full') : null, flagged: page.view === 'list' && page.dates && page.order === 'visit' && !page.sort ? page.flagged || 'day' : null, empty: page.view === 'list' && page.empty ? true : null, lead: page.view === 'patient' ? (page.lead === 'ai' ? 'ai' : 'phq') : null, hom: page.view === 'handout' && page.hoStyle !== 'simple' ? page.hoMeasure || 'phq' : null }
+      ctx: STATIC ? {} : { order: page.order, sort: page.sort ? page.sort + (page.sortRev ? '-reversed' : '') : null, dates: page.dates !== false, line: page.greetLine || '', style: page.distinct ? 'distinct' : 'plain', text: page.big ? 'larger' : 'current', icons: !!page.icons, clock: page.clock24 ? 24 : 12, drivers: !!page.drivers, look: page.refined ? 'refined' : 'current', hero: page.hero !== false, day: page.view === 'checkin' ? page.cday || null : null, lang: handoutLang(), ho: page.view === 'handout' ? (page.hoStyle === 'simple' ? 'simple' : 'full') : null, flagged: page.view === 'list' && page.dates && page.order === 'visit' && !page.sort ? page.flagged || 'day' : null, empty: page.view === 'list' && page.empty ? true : null, lead: page.view === 'patient' ? (page.lead === 'ai' ? 'ai' : 'phq') : null, hom: page.view === 'handout' && page.hoStyle !== 'simple' ? page.hoMeasure || 'phq' : null, tiers: page.view === 'list' && page.tiers ? true : null, sev: page.view === 'list' && page.sevCol === false ? 'hidden' : null }
     };
   }
   // After posting: a reviewer sees others' notes on a page once they have added one there. Facilitators see all, and
@@ -933,6 +933,8 @@
     if (c.line) hp.set('line', c.line);
     if (c.ho) hp.set('ho', c.ho);
     if (c.flagged) hp.set('flagged', c.flagged);
+    if (c.tiers) hp.set('tiers', '1');
+    if (c.sev === 'hidden') hp.set('sev', '0');
     if (c.empty) hp.set('empty', '1');
     if (c.lead === 'ai') hp.set('lead', 'ai');
     if (c.hom && c.hom !== 'phq') hp.set('hom', c.hom);

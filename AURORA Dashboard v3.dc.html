@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="./css/tokens.css?v=1f107b9bc8">
 <link rel="stylesheet" href="./css/base.css?v=436f7d2f1a">
 <link rel="stylesheet" href="./css/review.css?v=06927e80d0">
-<link rel="stylesheet" href="./css/caseload.css?v=83ea0479a4">
+<link rel="stylesheet" href="./css/caseload.css?v=37b3438f96">
 <link rel="stylesheet" href="./css/patient.css?v=8a66bf872f">
 <link rel="stylesheet" href="./css/checkin.css?v=e3301f3ced">
 <link rel="stylesheet" href="./css/refined.css?v=eeaa7ac778">
@@ -38,6 +38,8 @@
     <sc-if value="{{ homCtl }}"><span class="review-group"><span class="review-k">Chart</span><span class="seg"><sc-for list="{{ homTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
     <sc-if value="{{ datesCtl }}"><span class="review-group"><span class="review-k">Visit dates</span><span class="seg"><sc-for list="{{ datesTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
     <sc-if value="{{ orderCtl }}"><span class="review-group"><span class="review-k">List</span><span class="seg"><sc-for list="{{ orderTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
+    <sc-if value="{{ tierCtl }}"><span class="review-group"><span class="review-k">Groups</span><span class="seg"><sc-for list="{{ tierTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
+    <sc-if value="{{ sevColCtl }}"><span class="review-group"><span class="review-k">Severity column</span><span class="seg"><sc-for list="{{ sevColTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
     <sc-if value="{{ flaggedCtl }}"><span class="review-group"><span class="review-k">Safety flags</span><span class="seg"><sc-for list="{{ flaggedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
     <sc-if value="{{ onCheckin }}"><span class="review-group"><span class="review-k">Example</span><span class="seg"><sc-for list="{{ exTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span></sc-if>
     <span class="review-group"><span class="review-k">Look</span><span class="seg"><sc-for list="{{ lookTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></span></span>
@@ -102,13 +104,16 @@
         <span><button type="button" class="sort-btn" aria-label="{{ sortName.label }}" onClick="{{ sortName.go }}">Patient<sc-if value="{{ sortName.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortName.mark }}</span></sc-if></button></span>
         <sc-if value="{{ visitCol }}"><span>Next visit</span></sc-if>
         <sc-if value="{{ byVisit }}"><span>Status</span></sc-if>
-        <span><button type="button" class="sort-btn" aria-label="{{ sortSev.label }}" onClick="{{ sortSev.go }}">Severity <span class="ai">(AI)</span><sc-if value="{{ sortSev.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortSev.mark }}</span></sc-if></button> <span class="tt-wrap" onMouseEnter="{{ tips.sev.enter }}" onMouseLeave="{{ tips.sev.leave }}"><button type="button" class="{{ tips.sev.btnCls }}" aria-label="About severity" aria-describedby="tt-sev" onClick="{{ tips.sev.toggle }}" onFocus="{{ tips.sev.focus }}" onBlur="{{ tips.sev.blur }}">ⓘ</button><span id="tt-sev" role="tooltip" class="{{ tips.sev.cls }}"><sc-for list="{{ tips.sev.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
+        <sc-if value="{{ showSev }}"><span><button type="button" class="sort-btn" aria-label="{{ sortSev.label }}" onClick="{{ sortSev.go }}">Severity <span class="ai">(AI)</span><sc-if value="{{ sortSev.mark }}"><span class="sort-mark" aria-hidden="true">{{ sortSev.mark }}</span></sc-if></button> <span class="tt-wrap" onMouseEnter="{{ tips.sev.enter }}" onMouseLeave="{{ tips.sev.leave }}"><button type="button" class="{{ tips.sev.btnCls }}" aria-label="About severity" aria-describedby="tt-sev" onClick="{{ tips.sev.toggle }}" onFocus="{{ tips.sev.focus }}" onBlur="{{ tips.sev.blur }}">ⓘ</button><span id="tt-sev" role="tooltip" class="{{ tips.sev.cls }}"><sc-for list="{{ tips.sev.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span></sc-if>
         <span class="nowrap">App check-ins <span class="tt-wrap" onMouseEnter="{{ tips.ci.enter }}" onMouseLeave="{{ tips.ci.leave }}"><button type="button" class="{{ tips.ci.btnCls }}" aria-label="About check-ins" aria-describedby="tt-ci" onClick="{{ tips.ci.toggle }}" onFocus="{{ tips.ci.focus }}" onBlur="{{ tips.ci.blur }}">ⓘ</button><span id="tt-ci" role="tooltip" class="{{ tips.ci.cls }}"><sc-for list="{{ tips.ci.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></span>
         <span>Flag</span>
       </div>
       <sc-for list="{{ groups }}" as="g">
         <sc-if value="{{ g.isStatus }}">
           <div class="grp {{ g.cls }}"><svg class="mk" viewBox="0 0 10 10"><path d="{{ g.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ g.shape2 }}" fill="currentColor"></path></svg>{{ g.title }}<span class="count">{{ g.count }}</span><sc-if value="{{ g.note }}"><span class="grp-note">{{ g.note }}</span></sc-if></div>
+        </sc-if>
+        <sc-if value="{{ g.isTier }}">
+          <div class="grp-tier {{ g.cls }}"><span class="tier-title">{{ g.title }}</span><sc-if value="{{ g.note }}"><span class="tier-note">{{ g.note }}</span></sc-if><span class="count">{{ g.count }}</span></div>
         </sc-if>
         <sc-if value="{{ g.isDay }}">
           <div class="grp day"><sc-if value="{{ g.rel }}"><span class="rel">{{ g.rel }}, </span></sc-if>{{ g.title }}</div>
@@ -117,7 +122,7 @@
             <div class="grp day flat">{{ g.title }}<button type="button" class="linkbtn grp-link" onClick="{{ g.regroup }}">{{ g.regroupLabel }}</button></div>
           </sc-if>
           <sc-for list="{{ g.rows }}" as="p">
-          <div class="lrow row" data-pid="{{ p.id }}" data-row="{{ p.rowId }}" onClick="{{ p.open }}" tabindex="0" role="link" onMouseEnter="{{ p.peekIn }}" onMouseLeave="{{ peekOut }}" onFocus="{{ p.peekFocus }}" onBlur="{{ peekOff }}" onKeyDown="{{ p.rowKey }}">
+          <div class="lrow row {{ p.rowCls }}" data-pid="{{ p.id }}" data-row="{{ p.rowId }}" onClick="{{ p.open }}" tabindex="0" role="link" onMouseEnter="{{ p.peekIn }}" onMouseLeave="{{ peekOut }}" onFocus="{{ p.peekFocus }}" onBlur="{{ peekOff }}" onKeyDown="{{ p.rowKey }}">
             <sc-if value="{{ p.peekOn }}">
               <div class="{{ peek.cls }}" aria-hidden="true">
                 <div class="peek-head">{{ peek.span }}</div>
@@ -137,7 +142,7 @@
             <span><sc-if value="{{ byStatus }}"><svg class="mk {{ p.stCls }}" viewBox="0 0 10 10"><path d="{{ p.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ p.shape2 }}" fill="currentColor"></path></svg></sc-if><span class="pt-name">{{ p.name }}</span><sc-if value="{{ p.dx }}"> <span class="muted">{{ p.dx }}</span></sc-if></span>
             <sc-if value="{{ visitCol }}"><span class="num {{ p.visitCls }}">{{ p.visitText }}</span></sc-if>
             <sc-if value="{{ byVisit }}"><span class="status {{ p.stCls }}"><svg class="mk" viewBox="0 0 10 10"><path d="{{ p.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ p.shape2 }}" fill="currentColor"></path></svg>{{ p.stLabel }}</span></sc-if>
-            <span class="num"><span class="sev">{{ p.sevText }}</span><span class="chg {{ p.deltaCls }}">{{ p.deltaText }}</span></span>
+            <sc-if value="{{ showSev }}"><span class="num"><span class="sev">{{ p.sevText }}</span><span class="chg {{ p.deltaCls }}">{{ p.deltaText }}</span></span></sc-if>
             <span class="num {{ p.ciCls }}"><span class="ci">{{ p.ciText }}</span></span>
             <span>{{ p.flagIconEl }}<span class="{{ p.flagCls }}">{{ p.flag }}</span><sc-if value="{{ p.flagSrc }}"><span class="ai">&nbsp;{{ p.flagSrc }}</span></sc-if><sc-if value="{{ p.flagNote }}"><span class="muted nowrap">, {{ p.flagNote }}</span></sc-if></span>
           </div>
@@ -146,7 +151,7 @@
     </div>
     </sc-if>
     <p class="sr-only" aria-live="polite">{{ peek.aria }}</p>
-    <p class="foot"><span>Severity: AI estimate of depression severity, on the PHQ-9 scale. Changes of 6 or more points from the patient’s baseline are colored.</span><span>This dashboard isn’t monitored in real time. PHQ-9 item 9 answers appear without study team review. <button type="button" class="linkbtn" onClick="{{ openFacts }}">Model Facts</button></span></p>
+    <p class="foot"><sc-if value="{{ showSev }}"><span>Severity: AI estimate of depression severity, on the PHQ-9 scale. Changes of 6 or more points from the patient’s baseline are colored.</span></sc-if><sc-if value="{{ !showSev }}"><span>Point at a patient for their severity, or open their page.</span></sc-if><span>This dashboard isn’t monitored in real time. PHQ-9 item 9 answers appear without study team review. <button type="button" class="linkbtn" onClick="{{ openFacts }}">Model Facts</button></span></p>
   </main>
   </sc-if>
 
@@ -1033,7 +1038,7 @@ const HO_TEXT = {
 
 class Component extends DCLogic {
   // cday: the check-in on the check-in page; cAt and pAt: the summary point and transcript passage to mark; tx: transcript open
-  state = { view: 'list', pid: 'delgado', order: 'visit', icons: true, distinct: true, big: true, clock24: false, hoverDay: null, peek: null, tip: null, tipPinned: false, drivers: false, refined: true, hero: true, dates: false, greetLine: 'checkins', factsOpen: false, phqOpen: false, hoStyle: 'full', sort: '', sortRev: false, flagged: 'day', disc: {}, cday: null, cAt: null, pAt: null, tx: false, hoOff: [], hoLang: null, hoText: {}, hoEdit: false, siteSet: {}, acctSet: {}, alertOpen: false, ptAlerts: {}, myNotes: {}, noteDraft: {}, empty: false, lead: 'phq', hoMeasure: 'phq', recOpen: false, recDraft: null, safetyRec: {}, hoLines: false, noteEdit: null, noteDel: null };
+  state = { view: 'list', pid: 'delgado', order: 'visit', icons: true, distinct: true, big: true, clock24: false, hoverDay: null, peek: null, tip: null, tipPinned: false, drivers: false, refined: true, hero: true, dates: false, greetLine: 'checkins', factsOpen: false, phqOpen: false, hoStyle: 'full', sort: '', sortRev: false, flagged: 'day', disc: {}, cday: null, cAt: null, pAt: null, tx: false, hoOff: [], hoLang: null, hoText: {}, hoEdit: false, siteSet: {}, acctSet: {}, alertOpen: false, ptAlerts: {}, myNotes: {}, noteDraft: {}, empty: false, lead: 'phq', hoMeasure: 'phq', recOpen: false, recDraft: null, safetyRec: {}, hoLines: false, noteEdit: null, noteDel: null, tiers: false, sevCol: true };
 
   componentDidMount() {
     const o = {};
@@ -1061,6 +1066,8 @@ class Component extends DCLogic {
       if (['0', '1'].includes(h.get('empty'))) r.empty = h.get('empty') === '1';
       if (['phq', 'ai'].includes(h.get('lead'))) r.lead = h.get('lead');
       if (['phq', 'ai', 'both'].includes(h.get('hom'))) r.hoMeasure = h.get('hom');
+      if (['0', '1'].includes(h.get('tiers'))) r.tiers = h.get('tiers') === '1';
+      if (['0', '1'].includes(h.get('sev'))) r.sevCol = h.get('sev') === '1';
       return r;
     };
     // The check-in page always names a real check-in of the patient shown
@@ -1136,7 +1143,7 @@ class Component extends DCLogic {
     // Another page, patient or check-in gets its own entry in the browser's history, so Back returns to the page before
     // it (review note, December 14); a changed setting replaces the current entry. The entry left behind keeps its scroll
     // position, which onHash restores on Back.
-    const url = `#view=${next.view}&p=${next.pid}${next.view === 'checkin' ? `&d=${next.cday}` : ''}&order=${next.order}&dates=${next.dates ? 1 : 0}&line=${next.greetLine}&icons=${next.icons ? 1 : 0}&style=${next.distinct ? 'distinct' : 'plain'}&text=${next.big ? 'larger' : 'current'}&clock=${next.clock24 ? 24 : 12}&look=${next.refined ? 'refined' : 'current'}&hero=${next.hero ? 1 : 0}&ho=${next.hoStyle || 'full'}&flagged=${next.flagged || 'day'}${next.empty ? '&empty=1' : ''}${next.lead === 'ai' ? '&lead=ai' : ''}${next.hoMeasure && next.hoMeasure !== 'phq' ? `&hom=${next.hoMeasure}` : ''}${next.sort ? `&sort=${next.sort}${next.sortRev ? '&rev=1' : ''}` : ''}`;
+    const url = `#view=${next.view}&p=${next.pid}${next.view === 'checkin' ? `&d=${next.cday}` : ''}&order=${next.order}&dates=${next.dates ? 1 : 0}&line=${next.greetLine}&icons=${next.icons ? 1 : 0}&style=${next.distinct ? 'distinct' : 'plain'}&text=${next.big ? 'larger' : 'current'}&clock=${next.clock24 ? 24 : 12}&look=${next.refined ? 'refined' : 'current'}&hero=${next.hero ? 1 : 0}&ho=${next.hoStyle || 'full'}&flagged=${next.flagged || 'day'}${next.empty ? '&empty=1' : ''}${next.lead === 'ai' ? '&lead=ai' : ''}${next.hoMeasure && next.hoMeasure !== 'phq' ? `&hom=${next.hoMeasure}` : ''}${next.sort ? `&sort=${next.sort}${next.sortRev ? '&rev=1' : ''}` : ''}${next.tiers ? '&tiers=1' : ''}${next.sevCol === false ? '&sev=0' : ''}`;
     const moved = next.view !== this.state.view || next.pid !== this.state.pid || (next.view === 'checkin' && next.cday !== this.state.cday);
     try {
       if (moved && !opts.replace) {
@@ -1304,6 +1311,19 @@ class Component extends DCLogic {
       ? GROUP_ORDER.map((k) => statusGroup(k, (s.dates ? byVisitOrder : byName).filter((p) => p.status === k)))
       : [statusGroup('safety', pinned), ...dayGroups(dayRows)])
       .filter((g) => g.rows.length).map((g) => ({ ...g, count: String(g.rows.length) }));
+    // Tiers (review option, from Risa via a review note, December 14): the status groups gathered into three tiers, safety
+    // flags first in boxes of their own, then patients getting worse or not improving, then everyone else. Only where
+    // the list is grouped by status.
+    const tiersOn = s.tiers && byStatus && !s.sort && !s.empty;
+    const TIERS = [{ keys: ['safety'], title: 'Look at these first', note: 'Safety flags' },
+      { keys: ['worse', 'notimp'], title: 'Next', note: 'Worse than baseline or not improving' },
+      { keys: ['nodata', 'stable'], title: 'Everyone else', note: '' }];
+    const shownGroups = !tiersOn ? groups.map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, rowCls: '' })) })) : TIERS.flatMap((t, i) => {
+      const gs = groups.filter((g) => g.isStatus && t.keys.some((k) => STATUS[k].cls === g.cls));
+      if (!gs.length) return [];
+      const n = gs.reduce((a, g) => a + g.rows.length, 0);
+      return [{ isTier: true, cls: `tier tier-${i + 1}`, title: t.title, note: t.note, count: String(n), rows: [] }, ...gs.map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, rowCls: `tier-row tier-row-${i + 1}` })) }))];
+    });
 
     // Greeting band (Refined look): a greeting, then today's date and the caseload in one line
     const hour = new Date().getHours();
@@ -2158,7 +2178,7 @@ class Component extends DCLogic {
         tab('By status', byStatus && !s.sort, () => this.go({ order: 'status', sort: '', sortRev: false })),
         tab('By next visit', !byStatus, () => this.go({ order: 'visit', sort: '', sortRev: false }))
       ],
-      byStatus, byVisit: !byStatus, groups, peek,
+      byStatus, byVisit: !byStatus, groups: shownGroups, peek, showSev: s.sevCol !== false,
       // Visit dates: off by default; on shows the list by next visit, the next-visit line and the chart's visits
       visitCol: byStatus && s.dates, orderCtl: s.view === 'list' && s.dates, datesCtl: s.view === 'list' || s.view === 'patient',
       datesTabs: [tab('Not known', !s.dates, () => this.go({ dates: false })), tab('Known', s.dates, () => this.go({ dates: true }))],
@@ -2174,7 +2194,12 @@ class Component extends DCLogic {
       greetCtl: s.refined && s.view === 'list',
       peekOut: () => { clearTimeout(this.peekT); this.peekT = setTimeout(() => this.setState({ peek: null }), 150); },
       peekOff: () => { clearTimeout(this.peekT); this.setState({ peek: null }); },
-      listCls: 'list ' + (byStatus ? 'by-status' : 'by-visit') + (s.dates ? '' : ' no-dates'),
+      listCls: 'list ' + (byStatus ? 'by-status' : 'by-visit') + (s.dates ? '' : ' no-dates') + (s.sevCol === false ? ' no-sev' : '') + (tiersOn ? ' tiers' : ''),
+      // For the CWG (review notes from Risa, December 14): status tiers, and the patients list without the severity column
+      tierCtl: s.view === 'list' && byStatus && !s.empty,
+      tierTabs: [tab('Status groups', !s.tiers, () => this.go({ tiers: false })), tab('Three tiers', !!s.tiers, () => this.go({ tiers: true, sort: '', sortRev: false }))],
+      sevColCtl: s.view === 'list' && !s.empty,
+      sevColTabs: [tab('Shown', s.sevCol !== false, () => this.go({ sevCol: true })), tab('Hidden', s.sevCol === false, () => this.go({ sevCol: false, sort: s.sort === 'sev' ? '' : s.sort }))],
       // The Patient and Severity headings sort the list: once, then reversed, then back to the groups
       sortName: { mark: s.sort === 'name' ? (s.sortRev ? '▼' : '▲') : '',
         label: s.sort !== 'name' ? 'Sort by last name' : s.sortRev ? `Sorted by last name, Z to A. ${regroupLabel}` : 'Sorted by last name, A to Z. Sort Z to A',
@@ -2237,6 +2262,6 @@ class Component extends DCLogic {
 }
 </script>
 <!-- Review notes: scaffolding for the review, not part of the design -->
-<script src="./notes.js?v=aca5a97eb6" data-version="v3"></script>
+<script src="./notes.js?v=368bfd2b76" data-version="v3"></script>
 </body>
 </html>
