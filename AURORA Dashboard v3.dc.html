@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="./css/tokens.css?v=1f107b9bc8">
 <link rel="stylesheet" href="./css/base.css?v=436f7d2f1a">
 <link rel="stylesheet" href="./css/review.css?v=06927e80d0">
-<link rel="stylesheet" href="./css/caseload.css?v=37b3438f96">
+<link rel="stylesheet" href="./css/caseload.css?v=c4a67ea021">
 <link rel="stylesheet" href="./css/patient.css?v=8a66bf872f">
 <link rel="stylesheet" href="./css/checkin.css?v=e3301f3ced">
 <link rel="stylesheet" href="./css/refined.css?v=eeaa7ac778">
@@ -120,6 +120,17 @@
         </sc-if>
         <sc-if value="{{ g.isFlat }}">
             <div class="grp day flat">{{ g.title }}<button type="button" class="linkbtn grp-link" onClick="{{ g.regroup }}">{{ g.regroupLabel }}</button></div>
+          </sc-if>
+          <sc-if value="{{ g.cards }}">
+            <div class="tier-cards">
+              <sc-for list="{{ g.cardRows }}" as="p">
+                <div class="tier-card" data-pid="{{ p.id }}" data-row="{{ p.rowId }}" onClick="{{ p.open }}" tabindex="0" role="link" onKeyDown="{{ p.rowKey }}">
+                  <div class="tc-name"><svg class="mk {{ p.stCls }}" viewBox="0 0 10 10"><path d="{{ p.shape }}" fill="currentColor" fill-rule="evenodd"></path><path d="{{ p.shape2 }}" fill="currentColor"></path></svg><span class="pt-name">{{ p.name }}</span><sc-if value="{{ p.dx }}"> <span class="muted">{{ p.dx }}</span></sc-if></div>
+                  <div class="tc-flag">{{ p.flagIconEl }}<span><span class="{{ p.flagCls }}">{{ p.flag }}</span><sc-if value="{{ p.flagSrc }}"><span class="ai">&nbsp;{{ p.flagSrc }}</span></sc-if><sc-if value="{{ p.flagNote }}"><span class="muted">, {{ p.flagNote }}</span></sc-if></span></div>
+                  <div class="tc-meta"><sc-if value="{{ showSev }}"><span>Severity <span class="ai">(AI)</span> <span class="num sev">{{ p.sevText }}</span> <span class="chg {{ p.deltaCls }}">{{ p.deltaText }}</span></span></sc-if><span>App check-ins <span class="num {{ p.ciCls }}">{{ p.ciText }}</span></span></div>
+                </div>
+              </sc-for>
+            </div>
           </sc-if>
           <sc-for list="{{ g.rows }}" as="p">
           <div class="lrow row {{ p.rowCls }}" data-pid="{{ p.id }}" data-row="{{ p.rowId }}" onClick="{{ p.open }}" tabindex="0" role="link" onMouseEnter="{{ p.peekIn }}" onMouseLeave="{{ peekOut }}" onFocus="{{ p.peekFocus }}" onBlur="{{ peekOff }}" onKeyDown="{{ p.rowKey }}">
@@ -1322,7 +1333,10 @@ class Component extends DCLogic {
       const gs = groups.filter((g) => g.isStatus && t.keys.some((k) => STATUS[k].cls === g.cls));
       if (!gs.length) return [];
       const n = gs.reduce((a, g) => a + g.rows.length, 0);
-      return [{ isTier: true, cls: `tier tier-${i + 1}`, title: t.title, note: t.note, count: String(n), rows: [] }, ...gs.map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, rowCls: `tier-row tier-row-${i + 1}` })) }))];
+      return [{ isTier: true, cls: `tier tier-${i + 1}`, title: t.title, note: t.note, count: String(n), rows: [] }, ...gs.map((g) => (i === 0
+        // Tier 1: safety-flagged patients as cards side by side (Chris, December 14), not full-width rows
+        ? { ...g, cards: true, cardRows: g.rows, rows: [] }
+        : { ...g, rows: g.rows.map((r) => ({ ...r, rowCls: `tier-row tier-row-${i + 1}` })) }))];
     });
 
     // Greeting band (Refined look): a greeting, then today's date and the caseload in one line
