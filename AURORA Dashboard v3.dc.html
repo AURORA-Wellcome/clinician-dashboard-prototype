@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="./css/base.css?v=436f7d2f1a">
 <link rel="stylesheet" href="./css/review.css?v=06927e80d0">
 <link rel="stylesheet" href="./css/caseload.css?v=83ea0479a4">
-<link rel="stylesheet" href="./css/patient.css?v=f3874c5b2e">
+<link rel="stylesheet" href="./css/patient.css?v=8a66bf872f">
 <link rel="stylesheet" href="./css/checkin.css?v=e3301f3ced">
 <link rel="stylesheet" href="./css/refined.css?v=eeaa7ac778">
 <link rel="stylesheet" href="./css/dialogs.css?v=d56ea5afb2">
@@ -189,7 +189,8 @@
         <sc-if value="{{ !aiFirst }}">
         <div class="stat">
           <div class="stat-label">PHQ-9 <span class="ai">(patient, {{ pt.phqDate }})</span></div>
-          <div class="stat-value hero num">{{ pt.phqNow }}<sc-if value="{{ pt.phqBand }}"><span class="band-word">{{ pt.phqBand }}</span></sc-if></div>
+          <div class="stat-value hero num">{{ pt.phqNow }}</div>
+          <sc-if value="{{ pt.phqBand }}"><div class="stat-note band-word">{{ pt.phqBand }}</div></sc-if>
           <div class="stat-note muted">{{ pt.phqRange }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
             <sc-if value="{{ pt.hasPhqItems }}"><div class="stat-note no-print"><button type="button" class="linkbtn" onClick="{{ pt.openPhqItems }}">Answers by question</button></div></sc-if>
         </div>
@@ -216,7 +217,8 @@
         <sc-if value="{{ aiFirst }}">
         <div class="stat">
           <div class="stat-label">PHQ-9 <span class="ai">(patient, {{ pt.phqDate }})</span></div>
-          <div class="stat-value hero num">{{ pt.phqNow }}<sc-if value="{{ pt.phqBand }}"><span class="band-word">{{ pt.phqBand }}</span></sc-if></div>
+          <div class="stat-value hero num">{{ pt.phqNow }}</div>
+          <sc-if value="{{ pt.phqBand }}"><div class="stat-note band-word">{{ pt.phqBand }}</div></sc-if>
           <div class="stat-note muted">{{ pt.phqRange }}<sc-if value="{{ pt.phqBand }}"> <span class="tt-wrap" onMouseEnter="{{ tips.bands.enter }}" onMouseLeave="{{ tips.bands.leave }}"><button type="button" class="{{ tips.bands.btnCls }}" aria-label="About PHQ-9 ranges" aria-describedby="tt-bands" onClick="{{ tips.bands.toggle }}" onFocus="{{ tips.bands.focus }}" onBlur="{{ tips.bands.blur }}">ⓘ</button><span id="tt-bands" role="tooltip" class="{{ tips.bands.cls }}"><sc-for list="{{ tips.bands.lines }}" as="l"><span class="{{ l.cls }}">{{ l.text }}</span></sc-for></span></span></sc-if></div>
             <sc-if value="{{ pt.hasPhqItems }}"><div class="stat-note no-print"><button type="button" class="linkbtn" onClick="{{ pt.openPhqItems }}">Answers by question</button></div></sc-if>
         </div>
@@ -1405,7 +1407,8 @@ class Component extends DCLogic {
       phqDate: iPhq >= 0 ? WEEKS[PHQ_WEEKS[iPhq]] : 'none yet',
       // The range's name beside the score, and its bounds in words below (bead aurora-08pp). Named for the PHQ-9 only,
       // never for the AI estimate (bead aurora-dar)
-      phqBand: phqNow == null ? '' : bandOf(phqNow).charAt(0).toUpperCase() + bandOf(phqNow).slice(1),
+      // "Severe depression", not "Severe", so the number's meaning is plain (review note, December 7: Katie)
+      phqBand: phqNow == null ? '' : bandOf(phqNow).charAt(0).toUpperCase() + bandOf(phqNow).slice(1) + ' depression',
       phqRange: phqNow == null ? '' : `Range ${bandRange(phqNow).split(', ')[1]}`,
       ciNote: P.cn / P.cd < 0.25 ? 'Too few for an AI severity estimate' : P.cn / P.cd < 0.7 ? 'AI severity estimate less certain' : 'Enough for the AI severity estimate',
       safetyHead: P.safety ? P.safety.head : 'No safety flags',
